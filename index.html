@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pembelajaran Bahasa Arab — Rijalul Islam | Kelas XII MA</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold:#C9960C; --gold-light:#F5E6B0; --gold-pale:#FFFBEE;
+  --ink:#1A1209; --ink2:#3D2E0A; --ink3:#6B5A2E;
+  --sage:#2D5A3D; --sage-light:#E8F4EC;
+  --cream:#FAF6ED; --cream2:#F2EBDA; --warm-white:#FFFEF9;
+  --border:rgba(201,150,12,0.2); --border2:rgba(201,150,12,0.4);
+  --shadow:0 4px 24px rgba(26,18,9,0.10); --shadow-sm:0 2px 8px rgba(26,18,9,0.07);
+  --radius:14px; --radius-sm:8px;
+  --purple:#4B3F9E; --purple-light:#EEEDFE;
+  --teal:#0F6E56; --teal-light:#E1F5EE;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Outfit',sans-serif;background:var(--cream);color:var(--ink);min-height:100vh;}
+body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background-image:radial-gradient(circle at 15% 15%,rgba(201,150,12,0.06) 0%,transparent 50%),radial-gradient(circle at 85% 85%,rgba(45,90,61,0.05) 0%,transparent 50%);pointer-events:none;z-index:0;}
+
+/* HEADER */
+.site-header{background:var(--ink);position:sticky;top:0;z-index:100;border-bottom:2px solid var(--gold);}
+.header-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:60px;}
+.logo{display:flex;align-items:center;gap:10px;}
+.logo-ar{font-family:'Amiri',serif;font-size:22px;color:var(--gold);}
+.logo-id{font-size:13px;color:rgba(255,255,255,0.6);font-weight:300;letter-spacing:.05em;}
+.header-badge{font-size:12px;font-weight:500;background:rgba(201,150,12,.15);color:var(--gold);border:1px solid rgba(201,150,12,.3);padding:4px 12px;border-radius:999px;}
+
+/* HERO */
+.hero{background:var(--ink);padding:56px 24px 72px;text-align:center;position:relative;overflow:hidden;}
+.hero::after{content:'رِجَالُ الْإِسْلَام';font-family:'Amiri',serif;font-size:160px;color:rgba(201,150,12,0.04);position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none;}
+.hero-kelas{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(201,150,12,.4);padding:5px 16px;border-radius:999px;margin-bottom:20px;}
+.hero h1{font-family:'Amiri',serif;font-size:clamp(30px,5vw,52px);color:#fff;line-height:1.2;margin-bottom:8px;}
+.hero-sub{font-size:15px;color:rgba(255,255,255,0.5);font-weight:300;margin-bottom:32px;}
+.hero-skills{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;}
+.skill-badge{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);padding:5px 13px;border-radius:999px;font-size:12px;color:rgba(255,255,255,.65);}
+
+/* MAIN */
+.main-wrap{max-width:1200px;margin:0 auto;padding:40px 24px 80px;position:relative;z-index:1;}
+
+/* TOKOH TABS */
+.tokoh-tabs{display:flex;gap:12px;margin-bottom:32px;}
+.tokoh-tab{flex:1;padding:16px 20px;background:var(--warm-white);border:2px solid var(--border);border-radius:var(--radius);cursor:pointer;transition:all .2s;text-align:left;}
+.tokoh-tab:hover{border-color:var(--gold);background:var(--gold-pale);}
+.tokoh-tab.active{border-color:var(--gold);background:var(--ink);box-shadow:var(--shadow);}
+.tokoh-tab .tab-num{font-size:11px;font-weight:600;letter-spacing:.1em;color:var(--gold);margin-bottom:5px;text-transform:uppercase;}
+.tokoh-tab .tab-name-ar{font-family:'Amiri',serif;font-size:22px;line-height:1.2;color:var(--ink);transition:color .2s;display:block;}
+.tokoh-tab.active .tab-name-ar{color:var(--gold);}
+.tokoh-tab .tab-name-id{font-size:13px;color:var(--ink3);font-weight:400;margin-top:2px;transition:color .2s;}
+.tokoh-tab.active .tab-name-id{color:rgba(255,255,255,0.45);}
+
+/* SKILL NAV */
+.skill-nav{display:flex;gap:3px;margin-bottom:28px;background:var(--cream2);padding:4px;border-radius:var(--radius);border:1px solid var(--border);flex-wrap:wrap;}
+.skill-btn{flex:1;min-width:80px;padding:9px 6px;border:none;background:transparent;border-radius:calc(var(--radius) - 2px);cursor:pointer;font-family:'Outfit',sans-serif;font-size:12px;font-weight:500;color:var(--ink3);transition:all .2s;display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;}
+.skill-btn:hover{background:rgba(201,150,12,.1);color:var(--ink);}
+.skill-btn.active{background:var(--ink);color:var(--gold);box-shadow:var(--shadow-sm);}
+
+/* PANELS */
+.panel{display:none;animation:fadeUp .3s ease;}
+.panel.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+
+/* SECTION HEAD */
+.section-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:22px;}
+.section-icon{width:44px;height:44px;min-width:44px;background:var(--gold-light);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;font-size:20px;}
+.section-title{font-size:20px;font-weight:600;color:var(--ink);}
+.section-desc{font-size:13px;color:var(--ink3);margin-top:3px;line-height:1.6;}
+
+/* CARD */
+.card{background:var(--warm-white);border:1px solid var(--border);border-radius:var(--radius);padding:24px;margin-bottom:18px;box-shadow:var(--shadow-sm);}
+.card h3{font-size:15px;font-weight:600;color:var(--ink);margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.card h3::before{content:'';display:inline-block;width:3px;height:15px;background:var(--gold);border-radius:2px;}
+
+/* ARABIC TEXT */
+.arabic-text{font-family:'Amiri',serif;font-size:24px;line-height:2.4;direction:rtl;text-align:right;color:var(--ink);background:var(--gold-pale);border:1px solid var(--border2);border-right:4px solid var(--gold);border-radius:var(--radius-sm);padding:18px 22px;margin-bottom:12px;}
+
+/* HIGHLIGHT */
+.hl-malum{color:var(--purple);font-weight:700;border-bottom:2px solid var(--purple);cursor:help;}
+.hl-majhul{color:var(--teal);font-weight:700;border-bottom:2px solid var(--teal);cursor:help;}
+
+/* LEGEND */
+.hl-legend{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:14px;padding:10px 14px;background:var(--cream2);border-radius:var(--radius-sm);border:1px solid var(--border);font-size:13px;color:var(--ink3);}
+.hl-item{display:flex;align-items:center;gap:6px;}
+.hl-dot{width:10px;height:10px;border-radius:2px;}
+.hl-dot.m{background:var(--purple);}
+.hl-dot.j{background:var(--teal);}
+
+/* INFO BOX */
+.info-box{background:rgba(201,150,12,.07);border:1px solid var(--border2);border-radius:var(--radius-sm);padding:12px 16px;margin-bottom:14px;font-size:13px;color:var(--ink3);line-height:1.7;}
+.info-box strong{color:var(--gold);}
+
+/* MUFRODAT */
+.mufrodat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;}
+.mufrodat-item{background:var(--cream);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 13px;}
+.mufrodat-ar{font-family:'Amiri',serif;font-size:20px;direction:rtl;color:var(--ink);font-weight:700;}
+.mufrodat-id{font-size:12px;color:var(--ink3);margin-top:2px;line-height:1.5;}
+
+/* HIWAR */
+.hiwar-wrap{display:flex;flex-direction:column;gap:13px;}
+.hiwar-line{display:flex;gap:12px;align-items:flex-start;}
+.hiwar-line.right{flex-direction:row-reverse;}
+.hiwar-avatar{width:36px;height:36px;min-width:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;}
+.av-a{background:var(--gold-light);color:var(--ink2);}
+.av-b{background:var(--sage-light);color:var(--sage);}
+.hiwar-bubble{max-width:78%;padding:11px 16px;border-radius:var(--radius-sm);}
+.hiwar-line:not(.right) .hiwar-bubble{background:var(--gold-pale);border:1px solid var(--border2);border-radius:4px var(--radius-sm) var(--radius-sm) var(--radius-sm);}
+.hiwar-line.right .hiwar-bubble{background:var(--sage-light);border:1px solid rgba(45,90,61,.2);border-radius:var(--radius-sm) 4px var(--radius-sm) var(--radius-sm);}
+.hiwar-bubble .ar{font-family:'Amiri',serif;font-size:20px;direction:rtl;line-height:2;}
+.hiwar-speaker{font-size:11px;font-weight:600;letter-spacing:.05em;color:var(--ink3);margin-bottom:3px;text-transform:uppercase;}
+
+/* AUDIO PLAYER */
+.audio-player{background:var(--ink);border-radius:var(--radius);padding:22px 26px;margin-bottom:18px;}
+.audio-title{font-size:11px;color:rgba(255,255,255,.4);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;}
+.audio-name{font-family:'Amiri',serif;font-size:22px;color:var(--gold);margin-bottom:18px;direction:rtl;}
+.audio-controls{display:flex;align-items:center;gap:12px;}
+.play-btn{width:44px;height:44px;min-width:44px;background:var(--gold);border:none;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;transition:all .2s;}
+.play-btn:hover{background:#e0a80d;transform:scale(1.05);}
+.progress-wrap{flex:1;}
+.progress-bar{width:100%;height:4px;background:rgba(255,255,255,.12);border-radius:2px;cursor:pointer;margin-bottom:7px;position:relative;}
+.progress-fill{height:100%;background:var(--gold);border-radius:2px;width:0%;transition:width .1s;}
+.time-row{display:flex;justify-content:space-between;font-size:11px;color:rgba(255,255,255,.35);}
+
+/* QUIZ */
+.q-block{margin-bottom:26px;}
+.q-num{font-size:11px;font-weight:600;letter-spacing:.1em;color:var(--gold);text-transform:uppercase;margin-bottom:7px;}
+.q-sumber{display:inline-block;font-size:10px;padding:2px 8px;border-radius:999px;margin-left:8px;font-weight:500;text-transform:none;letter-spacing:0;}
+.q-sumber.qiro{background:var(--purple-light);color:var(--purple);}
+.q-sumber.hiwar{background:var(--sage-light);color:var(--sage);}
+.q-sumber.istima{background:rgba(201,150,12,.15);color:#8a6500;}
+.q-sumber.kaidah{background:#FEF2F2;color:#C0392B;}
+.q-sumber.kitabah{background:var(--cream2);color:var(--ink3);}
+.q-text{font-size:15px;color:var(--ink);line-height:1.7;margin-bottom:12px;font-weight:500;}
+.q-arabic{font-family:'Amiri',serif;font-size:22px;direction:rtl;color:var(--ink);background:var(--gold-pale);border:1px solid var(--border2);padding:11px 15px;border-radius:var(--radius-sm);margin-bottom:12px;line-height:2;}
+.opts{display:flex;flex-direction:column;gap:7px;}
+.opt{padding:11px 15px;background:var(--cream);border:1.5px solid var(--border);border-radius:var(--radius-sm);cursor:pointer;font-size:14px;color:var(--ink);transition:all .15s;text-align:left;display:flex;align-items:center;gap:9px;font-family:'Outfit',sans-serif;}
+.opt:hover:not(:disabled){border-color:var(--gold);background:var(--gold-pale);}
+.opt.correct{background:var(--teal-light);border-color:var(--teal);color:var(--teal);}
+.opt.wrong{background:#FEF2F2;border-color:#EF4444;color:#DC2626;}
+.opt:disabled{cursor:not-allowed;}
+.opt-letter{width:24px;height:24px;min-width:24px;border-radius:50%;background:var(--cream2);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:var(--ink3);transition:all .15s;}
+.opt.correct .opt-letter{background:var(--teal);color:#fff;}
+.opt.wrong .opt-letter{background:#EF4444;color:#fff;}
+.q-feedback{font-size:13px;padding:9px 13px;border-radius:var(--radius-sm);margin-top:7px;display:none;line-height:1.6;}
+.q-feedback.show{display:block;}
+.q-feedback.correct{background:var(--teal-light);color:var(--teal);}
+.q-feedback.wrong{background:#FEF2F2;color:#DC2626;}
+.fill-sentence{font-family:'Amiri',serif;font-size:22px;direction:rtl;line-height:2.2;background:var(--gold-pale);border:1px solid var(--border2);border-radius:var(--radius-sm);padding:13px 17px;margin-bottom:10px;}
+.fill-input{border:none;border-bottom:2px solid var(--gold);background:transparent;font-family:'Amiri',serif;font-size:20px;direction:rtl;padding:0 4px;color:var(--ink2);outline:none;width:130px;text-align:center;}
+.fill-input.correct{border-color:var(--teal);color:var(--teal);}
+.fill-input.wrong{border-color:#EF4444;color:#DC2626;}
+.essay-box{width:100%;min-height:110px;font-family:'Outfit',sans-serif;font-size:14px;color:var(--ink);line-height:1.7;background:var(--cream);border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:13px 15px;resize:vertical;outline:none;transition:border-color .2s;}
+.essay-box:focus{border-color:var(--gold);}
+.essay-ar{font-family:'Amiri',serif;font-size:20px;direction:rtl;text-align:right;min-height:90px;}
+.btn-submit{padding:11px 26px;background:var(--ink);color:var(--gold);border:2px solid var(--gold);border-radius:var(--radius-sm);font-family:'Outfit',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s;}
+.btn-submit:hover{background:var(--gold);color:var(--ink);}
+.btn-reset{padding:11px 26px;background:transparent;color:var(--ink3);border:1.5px solid var(--border2);border-radius:var(--radius-sm);font-family:'Outfit',sans-serif;font-size:14px;cursor:pointer;transition:all .2s;margin-left:8px;}
+.btn-reset:hover{background:var(--cream2);}
+.score-panel{background:var(--ink);border-radius:var(--radius);padding:36px 28px;text-align:center;display:none;margin-top:22px;}
+.score-panel.show{display:block;}
+.score-circle{width:100px;height:100px;border-radius:50%;border:3px solid var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 18px;}
+.score-num{font-size:32px;font-weight:700;color:var(--gold);line-height:1;}
+.score-denom{font-size:13px;color:rgba(255,255,255,.35);margin-top:1px;}
+.score-label{font-size:17px;font-weight:600;color:#fff;margin-bottom:7px;}
+.score-msg{font-size:13px;color:rgba(255,255,255,.45);line-height:1.7;}
+.ornament-divider{text-align:center;color:var(--gold);font-family:'Amiri',serif;font-size:18px;letter-spacing:.3em;margin:22px 0;opacity:.35;}
+
+/* KAIDAH SECTION */
+.kaidah-nav{display:flex;gap:6px;margin-bottom:22px;flex-wrap:wrap;}
+.k-btn{padding:8px 16px;border-radius:var(--radius-sm);border:1.5px solid var(--border);background:transparent;cursor:pointer;font-size:13px;font-weight:500;color:var(--ink3);transition:all .15s;font-family:'Outfit',sans-serif;}
+.k-btn.active{background:var(--ink);color:var(--gold);border-color:var(--gold);}
+.k-panel{display:none;}
+.k-panel.active{display:block;}
+.def-box{border-left:4px solid var(--purple);background:var(--purple-light);padding:14px 18px;border-radius:0 var(--radius-sm) var(--radius-sm) 0;margin-bottom:16px;}
+.def-box p{color:var(--purple);font-size:14px;line-height:1.8;}
+.def-box.teal{border-color:var(--teal);background:var(--teal-light);}
+.def-box.teal p{color:var(--teal);}
+.rumus-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0;}
+.rumus-card{border-radius:var(--radius-sm);padding:14px;text-align:center;}
+.rumus-card.p{background:var(--purple-light);border:1px solid rgba(75,63,158,.3);}
+.rumus-card.t{background:var(--teal-light);border:1px solid rgba(15,110,86,.3);}
+.rumus-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;}
+.rumus-card.p .rumus-label{color:var(--purple);}
+.rumus-card.t .rumus-label{color:var(--teal);}
+.rumus-ar{font-family:'Amiri',serif;font-size:30px;font-weight:700;}
+.rumus-card.p .rumus-ar{color:var(--purple);}
+.rumus-card.t .rumus-ar{color:var(--teal);}
+.rumus-desc{font-size:11px;color:var(--ink3);margin-top:5px;}
+.tf-row{display:flex;align-items:center;gap:12px;background:var(--cream2);border-radius:var(--radius-sm);padding:12px 16px;margin-bottom:9px;flex-wrap:wrap;}
+.tf-box{padding:6px 14px;border-radius:var(--radius-sm);font-family:'Amiri',serif;font-size:22px;font-weight:700;text-align:center;min-width:90px;}
+.tf-box.p{background:var(--purple-light);color:var(--purple);}
+.tf-box.t{background:var(--teal-light);color:var(--teal);}
+.tf-arrow{font-size:18px;color:var(--ink3);}
+.tf-note{font-size:12px;color:var(--ink3);line-height:1.6;}
+.fiil-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px;}
+.fiil-table th{background:var(--ink);color:var(--gold);padding:9px 12px;text-align:left;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;}
+.fiil-table td{padding:9px 12px;border-bottom:1px solid var(--border);color:var(--ink);vertical-align:middle;line-height:1.6;}
+.fiil-table tr:last-child td{border-bottom:none;}
+.fiil-table tr:nth-child(even) td{background:var(--cream);}
+.ar-cell{font-family:'Amiri',serif;font-size:18px;direction:rtl;}
+.bm{display:inline-block;background:var(--purple-light);color:var(--purple);font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;}
+.bj{display:inline-block;background:var(--teal-light);color:var(--teal);font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;}
+
+/* STEP LIST */
+.step-list{display:flex;flex-direction:column;gap:12px;margin:14px 0;}
+.step-item{display:flex;gap:12px;align-items:flex-start;}
+.step-num{width:28px;height:28px;min-width:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;}
+.step-num.p{background:var(--purple-light);color:var(--purple);}
+.step-num.t{background:var(--teal-light);color:var(--teal);}
+.step-body h4{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:3px;}
+.step-body p{font-size:13px;color:var(--ink3);line-height:1.6;}
+
+/* FOOTER */
+.site-footer{text-align:center;padding:32px 24px;border-top:1px solid var(--border);background:var(--warm-white);}
+.footer-ar{font-family:'Amiri',serif;font-size:22px;color:var(--gold);display:block;margin-bottom:8px;}
+.footer-main{font-size:14px;color:var(--ink);margin-bottom:6px;font-weight:500;}
+.footer-collab{font-size:13px;color:var(--ink3);display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;}
+.collab-badge{display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:var(--gold);padding:5px 14px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:.04em;}
+.collab-x{color:var(--ink3);font-weight:300;}
+
+@media(max-width:640px){
+  .tokoh-tabs{flex-direction:column;}
+  .skill-btn{font-size:11px;}
+  .rumus-grid{grid-template-columns:1fr;}
+  .hero{padding:36px 16px 50px;}
+  .main-wrap{padding:24px 14px 60px;}
+  .card{padding:16px;}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo">
+      <span class="logo-ar">رِجَالُ الْإِسْلَام</span>
+      <span class="logo-id">Pembelajaran Bahasa Arab</span>
+    </div>
+    <span class="header-badge">Kelas XII MA</span>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-kelas">Semester Ganjil</div>
+  <h1>رِجَالُ الْإِسْلَام</h1>
+  <p class="hero-sub">Tokoh-Tokoh Islam yang Mengubah Peradaban</p>
+  <div class="hero-skills">
+    <div class="skill-badge"> Mahārah Qirā'ah</div>
+    <div class="skill-badge"> Mahārah Kalām</div>
+    <div class="skill-badge"> Mahārah Istimā'</div>
+    <div class="skill-badge"> Mahārah Kitābah</div>
+    <div class="skill-badge"> Kaidah Nahwu</div>
+  </div>
+</section>
+
+<main class="main-wrap">
+
+<!-- TOKOH TABS -->
+<div class="tokoh-tabs">
+  <button class="tokoh-tab active" onclick="switchTokoh(0)">
+    <div class="tab-num">Tokoh 01</div>
+    <span class="tab-name-ar">الإِمَامُ البُخَارِيُّ</span>
+    <div class="tab-name-id">Imam Al-Bukhari</div>
+  </button>
+  <button class="tokoh-tab" onclick="switchTokoh(1)">
+    <div class="tab-num">Tokoh 02</div>
+    <span class="tab-name-ar">ابْنُ سِينَا</span>
+    <div class="tab-name-id">Ibnu Sina (Avicenna)</div>
+  </button>
+  <button class="tokoh-tab" onclick="switchTokoh(2)">
+    <div class="tab-num">Kaidah</div>
+    <span class="tab-name-ar" style="font-size:18px;">مَبْنِي لِلْمَعْلُوم وَالْمَجْهُول</span>
+    <div class="tab-name-id">Penjelasan Kaidah Nahwu</div>
+  </button>
+</div>
+
+<!-- SKILL NAV -->
+<div class="skill-nav" id="skill-nav">
+  <button class="skill-btn active" onclick="switchSkill('qiroah')">📖 Qirā'ah</button>
+  <button class="skill-btn" onclick="switchSkill('hiwar')">💬 Hiwar</button>
+  <button class="skill-btn" onclick="switchSkill('istima')">🎧 Istimā'</button>
+  <button class="skill-btn" onclick="switchSkill('latihan')">✏️ Latihan Soal</button>
+</div>
+
+<!-- ================================================================ -->
+<!-- TOKOH 0: IMAM BUKHARI -->
+<!-- ================================================================ -->
+<div id="tokoh-0" class="tokoh-content">
+
+  <!-- QIROAH -->
+  <div id="t0-qiroah" class="panel active">
+    <div class="section-head">
+      <div class="section-icon">📖</div>
+      <div>
+        <div class="section-title">Mahārah Qirā'ah (الإِمَامُ البُخَارِيُّ)</div>
+        <div class="section-desc">اِقْرَأِ النَّصَّ بِتَأَمُّلٍ </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="hl-legend">
+        <div class="hl-item"><div class="hl-dot m"></div><span>Fi'il Mabni Lil Ma'lum</span></div>
+        <div class="hl-item"><div class="hl-dot j"></div><span>Fi'il Mabni Lil Majhul</span></div>
+      </div>
+      <h3>النَّصُّ</h3>
+      <div class="arabic-text">
+        هُوَ الإِمَامُ الْحَافِظُ أَبُو عَبْدِ اللهِ مُحَمَّدُ بْنُ إِسْمَاعِيلَ بْنِ إِبْرَاهِيمَ بْنِ الْمُغِيرَةِ الْبُخَارِيُّ.
+        <span class="hl-majhul" title="Fi'il Majhul Madhi">وُلِدَ</span> فِي مَدِينَةِ بُخَارَى سَنَةَ مِئَةٍ وَأَرْبَعٍ وَتِسْعِينَ لِلْهِجْرَةِ، وَهُوَ مِنْ أَبْرَزِ عُلَمَاءِ السَّلَفِ.
+        <span class="hl-malum" title="Fi'il Ma'lum Madhi">نَشَأَ</span> الْبُخَارِيُّ يَتِيمًا تَحْتَ رِعَايَةِ وَالِدَتِهِ الَّتِي كَانَتِ السَّبَبَ الأَوَّلَ فِي تَوْجِيهِهِ نَحْوَ الْعِلْمِ،
+        فَ<span class="hl-malum" title="Fi'il Ma'lum Madhi">أَتَمَّ</span> حِفْظَ الْقُرْآنِ الْكَرِيمِ فِي سِنٍّ مُبَكِّرَةٍ.
+        ثُمَّ <span class="hl-malum" title="Fi'il Ma'lum Madhi">انْكَبَّ</span> عَلَى دِرَاسَةِ الْحَدِيثِ النَّبَوِيِّ الشَّرِيفِ، حَيْثُ <span class="hl-malum" title="Fi'il Ma'lum Madhi">بَرَزَ</span> ذَكَاؤُهُ الْوَقَّادُ وَقُدْرَتُهُ الْفَائِقَةُ عَلَى الْحِفْظِ وَالتَّدْقِيقِ مُنْذُ نُعُومَةِ أَظْفَارِهِ.
+      </div>
+      <div class="arabic-text">
+        وَلَمَّا <span class="hl-malum" title="Fi'il Ma'lum Madhi">بَلَغَ</span> مَرْحَلَةَ الشَّبَابِ، <span class="hl-malum" title="Fi'il Ma'lum Madhi">شَدَّ</span> الرِّحَالَ طَلَبًا لِلْعِلْمِ فِي أَصْقَاعِ الأَرْضِ،
+        فَ<span class="hl-malum" title="Fi'il Ma'lum Madhi">زَارَ</span> الْحِجَازَ (مَكَّةَ وَالْمَدِينَةَ) وَالشَّامَ وَمِصْرَ وَالْعِرَاقَ وَغَيْرَهَا مِنَ الْبُلْدَانِ.
+        <span class="hl-malum" title="Fi'il Ma'lum Madhi">الْتَقَى</span> فِيهَا بِآلَافِ الشُّيُوخِ وَالْعُلَمَاءِ الْمُحَدِّثِينَ، <span class="hl-malum" title="Fi'il Ma'lum Madhi">جَامِعًا</span> لِلسُّنَّةِ النَّبَوِيَّةِ وَمُمَحِّصًا لِرِوَايَاتِهَا.
+        وَقَدْ <span class="hl-malum" title="Fi'il Ma'lum Madhi">أَقَامَ</span> فِي مَكَّةَ عَدَدًا مِنَ السِّنِينَ حَتَّى <span class="hl-malum" title="Fi'il Ma'lum Madhi">جَمَعَ</span> مِئَاتِ الآلَافِ مِنَ الأَحَادِيثِ (حَوَالَيْ سِتِّمِئَةِ أَلْفِ حَدِيثٍ).
+      </div>
+      <div class="arabic-text">
+        وَ<span class="hl-majhul" title="Fi'il Majhul Mudhari'">يُعَدُّ</span> كِتَابُهُ "الْجَامِعُ الصَّحِيحُ" أَعْظَمَ مَفْخَرَةٍ فِي تَارِيخِ السُّنَّةِ النَّبَوِيَّةِ، إِذْ <span class="hl-malum" title="Fi'il Ma'lum Madhi">أَمْضَى</span> فِي تَأْلِيفِهِ سِتَّةَ عَشَرَ عَامًا.
+        وَقَدْ <span class="hl-majhul" title="Fi'il Majhul Madhi">حَظِيَ</span> هَذَا الْكِتَابُ بِقَبُولٍ وَاسِعٍ، حَتَّى <span class="hl-majhul" title="Fi'il Majhul Madhi">اتُّفِقَ</span> عَلَى أَنَّهُ أَصَحُّ كِتَابٍ بَعْدَ الْقُرْآنِ الْكَرِيمِ.
+        وَبَعْدَ حَيَاةٍ حَافِلَةٍ بِالْعَطَاءِ، <span class="hl-majhul" title="Fi'il Majhul Madhi">تُوُفِّيَ</span> رَحِمَهُ اللهُ سَنَةَ مِئَتَيْنِ وَسِتٍّ وَخَمْسِينَ لِلْهِجْرَةِ فِي قَرْيَةِ "خَرْتَنْك" بِالْقُرْبِ مِنْ سَمَرْقَنْدَ.
+      </div>
+    </div>
+    <div class="card">
+      <h3>الْمُفْرَدَاتُ الجَدِيدَة</h3>
+      <div class="mufrodat-grid">
+        <div class="mufrodat-item"><span class="mufrodat-ar">أَبْرَز</span><span class="mufrodat-id"> Paling terkemuka / menonjol</span></div>
+        <div class="mufrodat-item"><span class="mufrodat-ar">نَشَأَ يَتِيمًا</span><span class="mufrodat-id"> Tumbuh besar sebagai anak yatim</span></div>
+        <div class="mufrodat-item"><span class="mufrodat-ar">رِعَايَة</span><span class="mufrodat-id"> Penjagaan / pengasuhan</span></div>
+        <div class="mufrodat-item"><span class="mufrodat-ar">انْكَبَّ عَلَى</span><span class="mufrodat-id"> Tekun / fokus sepenuhnya pada</span></div>
+        <div class="mufrodat-item"><span class="mufrodat-ar">ذَكَاؤُهُ الوَقَّاد</span><span class="mufrodat-id"> Kecerdasan yang cemerlang</span></div>
+        <div class="mufrodat-item"><span class="mufrodat-ar">نُعُومَةُ أَظْفَارِهِ</span><span class="mufrodat-id"> Masa kecil / usia dini</span></div>
+        <div class="mufrodat-item"><span class="mufrodat-ar">أَصْقَاعُ الأَرْض</span><span class="mufrodat-id"> Penjuru bumi / wilayah jauh</span></div>
+        <div class="mufrodat-item"><span class="mufrodat-ar">مُمَحِّصًا</span><span class="mufrodat-id"> Menyeleksi dengan sangat cermat</span></div>
+        <div class="mufrodat-item"><span class="mufrodat-ar">مَفْخَرَة</span><span class="mufrodat-id"> Kebanggaan</span></div>
+        <div class="mufrodat-item"><span class="mufrodat-ar">اتِّصَال السَّنَد</span><span class="mufrodat-id"> Ketersambungan rantai periwayatan</span></div>
+        <div class="mufrodat-item"><span class="mufrodat-ar">الزُّهْد وَالوَرَع</span><span class="mufrodat-id"> Zuhud dan wara'</span></div>
+        <div class="mufrodat-item"><span class="mufrodat-ar">حَافِلَة بِالعَطَاء</span><span class="mufrodat-id"> Penuh dengan kontribusi</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HIWAR -->
+  <div id="t0-hiwar" class="panel">
+    <div class="section-head">
+      <div class="section-icon">💬</div>
+      <div>
+        <div class="section-title">Mahārah Kalām  (الحِوَارُ)</div>
+        <div class="section-desc">أَمِيرُ المُؤْمِنِينَ فِي الحَدِيثِ </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="hl-legend">
+        <div class="hl-item"><div class="hl-dot m"></div><span>Fi'il Ma'lum</span></div>
+        <div class="hl-item"><div class="hl-dot j"></div><span>Fi'il Majhul</span></div>
+      </div>
+      <h3>الحِوَار</h3>
+      <div class="hiwar-wrap">
+        <div class="hiwar-line">
+          <div class="hiwar-avatar av-a">أح</div>
+          <div class="hiwar-bubble">
+            <div class="hiwar-speaker">أَحْمَدُ</div>
+            <div class="ar">السَّلَامُ عَلَيْكُمْ، مَاذَا <span class="hl-malum">تَعْمَلُ</span> يَا زَيْدُ؟</div>
+          </div>
+        </div>
+        <div class="hiwar-line right">
+          <div class="hiwar-avatar av-b">زي</div>
+          <div class="hiwar-bubble">
+            <div class="hiwar-speaker">زَيْدٌ</div>
+            <div class="ar">وَعَلَيْكُمُ السَّلَامُ. أَنَا <span class="hl-malum">أَكْتُبُ</span> بَحْثًا عَنِ الإِمَامِ البُخَارِيِّ.</div>
+          </div>
+        </div>
+        <div class="hiwar-line">
+          <div class="hiwar-avatar av-a">أح</div>
+          <div class="hiwar-bubble">
+            <div class="hiwar-speaker">أَحْمَدُ</div>
+            <div class="ar">مَنْ هُوَ الإِمَامُ البُخَارِيُّ؟</div>
+          </div>
+        </div>
+        <div class="hiwar-line right">
+          <div class="hiwar-avatar av-b">زي</div>
+          <div class="hiwar-bubble">
+            <div class="hiwar-speaker">زَيْدٌ</div>
+            <div class="ar">هُوَ عَالِمٌ كَبِيرٌ فِي الحَدِيثِ. هَلْ <span class="hl-malum">تَعْرِفُ</span> مَتَى <span class="hl-majhul">وُلِدَ</span>؟</div>
+          </div>
+        </div>
+        <div class="hiwar-line">
+          <div class="hiwar-avatar av-a">أح</div>
+          <div class="hiwar-bubble">
+            <div class="hiwar-speaker">أَحْمَدُ</div>
+            <div class="ar">نَعَمْ، <span class="hl-majhul">وُلِدَ</span> فِي سَنَةِ ١٩٤ هِجْرِيَّةٍ. لَقَدْ <span class="hl-malum">مَاتَ</span> وَالِدُهُ وَهُوَ صَغِيرٌ.</div>
+          </div>
+        </div>
+        <div class="hiwar-line right">
+          <div class="hiwar-avatar av-b">زي</div>
+          <div class="hiwar-bubble">
+            <div class="hiwar-speaker">زَيْدٌ</div>
+            <div class="ar">صَحِيحٌ، وَلَكِنْ لَقَدْ <span class="hl-majhul">حُفِظَ</span> القُرْآنُ الكَرِيمُ وَهُوَ فِي العَاشِرَةِ مِنْ عُمْرِهِ.</div>
+          </div>
+        </div>
+        <div class="hiwar-line">
+          <div class="hiwar-avatar av-a">أح</div>
+          <div class="hiwar-bubble">
+            <div class="hiwar-speaker">أَحْمَدُ</div>
+            <div class="ar">مَا شَاءَ الله! وَمَاذَا بَعْدَ ذَلِكَ؟</div>
+          </div>
+        </div>
+        <div class="hiwar-line right">
+          <div class="hiwar-avatar av-b">زي</div>
+          <div class="hiwar-bubble">
+            <div class="hiwar-speaker">زَيْدٌ</div>
+            <div class="ar"><span class="hl-malum">رَحَلَ</span> البُخَارِيُّ إِلَى بِلَادٍ كَثِيرَةٍ لِطَلَبِ الحَدِيثِ. وَقَدْ <span class="hl-majhul">جُمِعَ</span> الحَدِيثُ الصَّحِيحُ فِي كِتَابِهِ المَشْهُورِ.</div>
+          </div>
+        </div>
+        <div class="hiwar-line">
+          <div class="hiwar-avatar av-a">أح</div>
+          <div class="hiwar-bubble">
+            <div class="hiwar-speaker">أَحْمَدُ</div>
+            <div class="ar">مَا اسْمُ كِتَابِهِ؟</div>
+          </div>
+        </div>
+        <div class="hiwar-line right">
+          <div class="hiwar-avatar av-b">زي</div>
+          <div class="hiwar-bubble">
+            <div class="hiwar-speaker">زَيْدٌ</div>
+            <div class="ar"><span class="hl-majhul">يُسَمَّى</span> هَذَا الكِتَابُ بِـ "صَحِيحِ البُخَارِيِّ".</div>
+          </div>
+        </div>
+        <div class="hiwar-line">
+          <div class="hiwar-avatar av-a">أح</div>
+          <div class="hiwar-bubble">
+            <div class="hiwar-speaker">أَحْمَدُ</div>
+            <div class="ar">شُكْرًا عَلَى هَذِهِ المَعْلُومَاتِ!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ISTIMA -->
+  <div id="t0-istima" class="panel">
+    <div class="section-head">
+      <div class="section-icon">🎧</div>
+      <div>
+        <div class="section-title">Mahārah Istimā'</div>
+        <div class="section-desc">اِسْتَمِعْ جَيِّدًا ثُمَّ أَجِبْ عَنِ الأَسْئِلَةِ</div>
+      </div>
+    </div>
+    <div class="audio-player">
+      <div class="audio-title">Audio Istimā' — Tokoh 01</div>
+      <div class="audio-name">الإِمَامُ البُخَارِيُّ</div>
+      <div class="audio-controls">
+        <button class="play-btn" onclick="togglePlay(0)" id="playbtn0">▶</button>
+        <div class="progress-wrap">
+          <div class="progress-bar" id="pbar0" onclick="seekAudio(0,event)"><div class="progress-fill" id="prog0"></div></div>
+          <div class="time-row"><span id="time0">0:00</span><span id="dur0">—</span></div>
+        </div>
+      </div>
+      <audio id="audio0"><source src="imam_bukhori.mp3"type="audio/mpeg"></audio>
+    </div>
+    <div class="card">
+      <div class="info-box"> <strong>Tugas Istimā':</strong> Dengarkan audio di atas, kemudian jawab pertanyaan berikut tanpa membuka catatan!</div>
+      <h3>أَسْئِلَةُ الاِسْتِمَاع</h3>
+      <div id="istima0-quiz"></div>
+    </div>
+  </div>
+
+  <!-- LATIHAN -->
+  <div id="t0-latihan" class="panel">
+    <div class="section-head">
+      <div class="section-icon">✏️</div>
+      <div>
+        <div class="section-title">Latihan Soal </div>
+        <div class="section-desc">Soal dari Qirā'ah, Hiwar, Istimā' & Kaidah. Nilai muncul otomatis!</div>
+      </div>
+    </div>
+    <div class="card"><div id="quiz0-container"></div></div>
+  </div>
+</div>
+
+<!-- ================================================================ -->
+<!-- TOKOH 1: IBNU SINA -->
+<!-- ================================================================ -->
+<div id="tokoh-1" class="tokoh-content" style="display:none">
+
+  <!-- QIROAH -->
+  <div id="t1-qiroah" class="panel active">
+    <div class="section-head">
+      <div class="section-icon">📖</div>
+      <div>
+        <div class="section-title">Mahārah Qirā'ah (ابْنُ سِينَا)</div>
+        <div class="section-desc">اِقْرَأِ النَّصَّ بِتَأَمُّلٍ </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="hl-legend">
+        <div class="hl-item"><div class="hl-dot m"></div><span>Fi'il Mabni Lil Ma'lum</span></div>
+        <div class="hl-item"><div class="hl-dot j"></div><span>Fi'il Mabni Lil Majhul</span></div>
+      </div>
+      <h3>النَّصُّ</h3>
+      <div class="arabic-text">
+        <span class="hl-majhul" title="Fi'il Majhul Mudhari'">يُعَدُّ</span> الحُسَيْنُ بْنُ عَبْدِ اللهِ بْنِ سِينَا، المَعْرُوفُ بِلَقَبِ "الشَّيْخِ الرَّئِيسِ"، وَاحِدًا مِنْ أَعْظَمِ الْعُقُولِ الَّتِي <span class="hl-majhul" title="Fi'il Majhul Madhi">ظَهَرَتْ</span> فِي تَارِيخِ الْحَضَارَةِ الإِسْلَامِيَّةِ.
+        <span class="hl-majhul" title="Fi'il Majhul Madhi">وُلِدَ</span> فِي قَرْيَةٍ صَغِيرَةٍ بِالْقُرْبِ مِنْ بُخَارَى عَامَ ثَلَاثِمِائَةٍ وَسَبْعِينَ لِلْهِجْرَةِ،
+        وَ<span class="hl-malum" title="Fi'il Ma'lum Madhi">أَظْهَرَ</span> مُنْذُ طُفُولَتِهِ ذَكَاءً بَاهِرًا؛ حَيْثُ <span class="hl-malum" title="Fi'il Ma'lum Madhi">أَتَمَّ</span> حِفْظَ الْقُرْآنِ الْكَرِيمِ وَ<span class="hl-malum" title="Fi'il Ma'lum Madhi">أَتْقَنَ</span> عُلُومَ اللُّغَةِ وَالأَدَبِ قَبْلَ أَنْ <span class="hl-malum" title="Fi'il Ma'lum Mudhari'">يَبْلُغَ</span> الْعَاشِرَةَ مِنْ عُمْرِهِ.
+      </div>
+      <div class="arabic-text">
+        وَرَغْمَ نُبُوغِهِ فِي عُلُومٍ كَثِيرَةٍ، إِلَّا أَنَّ شَغَفَهُ الأَكْبَرَ كَانَ بِالطِّبِّ الَّذِي <span class="hl-malum" title="Fi'il Ma'lum Madhi">بَدَأَ</span> دِرَاسَتَهُ فِي سِنِّ الثَّالِثَةَ عَشْرَةَ.
+        وَبِفَضْلِ إِصْرَارِهِ، <span class="hl-malum" title="Fi'il Ma'lum Madhi">أَصْبَحَ</span> طَبِيبًا بَارِعًا <span class="hl-majhul" title="Fi'il Majhul Mudhari'">يُقْصَدُ</span> مِنَ النَّاسِ فِي سِنِّ السَّادِسَةَ عَشْرَةَ،
+        خَاصَّةً بَعْدَ نَجَاحِهِ الْمُذْهِلِ فِي عِلَاجِ سُلْطَانِ بُخَارَى مِنْ مَرَضٍ <span class="hl-malum" title="Fi'il Ma'lum Madhi">حَيَّرَ</span> الأَطِبَّاءَ.
+      </div>
+      <div class="arabic-text">
+        وَقَدْ <span class="hl-malum" title="Fi'il Ma'lum Madhi">تَرَكَ</span> لِلْبَشَرِيَّةِ إِرْثًا ضَخْمًا يَتَجَاوَزُ مِائَتَيْنِ وَسِتَّةً وَسَبْعِينَ مُؤَلَّفًا،
+        يَتَصَدَّرُهَا كِتَابُ "الْقَانُونُ فِي الطِّبِّ" الَّذِي <span class="hl-majhul" title="Fi'il Majhul Madhi">ظَلَّ</span> الْمَرْجِعَ الأَسَاسِيَّ فِي جَامِعَاتِ أُورُوبَّا لِقُرُونٍ طَوِيلَةٍ.
+        كَمَا <span class="hl-malum" title="Fi'il Ma'lum Madhi">أَلَّفَ</span> مَوْسُوعَتَهُ الْكُبْرَى "الشِّفَاءُ".
+        وَبَعْدَ حَيَاةٍ مَلِيئَةٍ بِالرِّحْلَاتِ وَالْبَحْثِ الْعِلْمِيِّ، <span class="hl-majhul" title="Fi'il Majhul Madhi">تُوُفِّيَ</span> هَذَا الْعَالِمُ الْعَظِيمُ فِي مَدِينَةِ هَمَذَانَ عَامَ أَرْبَعِمِائَةٍ وَثَمَانِيَةٍ وَعِشْرِينَ لِلْهِجْرَةِ.
+      </div>
+    </div>
+    <div class="card">
+      <h3>الْمُفْرَدَاتُ الجَدِيدَة</h3>
+      <div class="mufrodat-grid">
+        <div class="mufrodat-item"><span class="mufrodat-ar">المعروف بـ</span><span class="mufrodat-id">Dikenal sebagai</span></div>
+        <div class="mufrodat-item"><span class="mufrodat-ar">أَعْظَمُ الْعُقُول</span><span class="mufrodat-id">Pikiran / akal paling agung</span></div>
+        <div class="mufrodat-item"><span class="mufrodat-ar">ذَكَاءً بَاهِرًا</span><span class="mufrodat-id">Kecerdasan luar biasa</span></div>
+        <div class="mufrodat-item"><span class="mufrodat-ar">نُبُوغ</span><span class="mufrodat-id">Kejeniusan</span></div>
+        <div class="mufrodat-item"><span class="mufrodat-ar">شَغَف</span><span class="mufrodat-id">Minat besar / passion</span></div>
+        <div class="mufrodat-item"><span class="mufrodat-ar">أَتْقَنَ</span><span class="mufrodat-id">Menguasai dengan mahir</span></div>
+        <div class="mufrodat-item"><span class="mufrodat-ar">بَارِع</span><span class="mufrodat-id">Ahli / mahir</span></div>
+        <div class="mufrodat-item"><span class="mufrodat-ar">حَيَّرَ</span><span class="mufrodat-id">Membingungkan</span></div>
+        <div class="mufrodat-item"><span class="mufrodat-ar">مُؤَلَّف</span><span class="mufrodat-id">Karya tulis / buku</span></div>
+        <div class="mufrodat-item"><span class="mufrodat-ar">مَوْسُوعَة</span><span class="mufrodat-id">Ensiklopedia</span></div>
+        <div class="mufrodat-item"><span class="mufrodat-ar">التَّشْخِيص</span><span class="mufrodat-id">Diagnosis</span></div>
+        <div class="mufrodat-item"><span class="mufrodat-ar">الْعَدْوَى</span><span class="mufrodat-id">Infeksi / penularan penyakit</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HIWAR -->
+  <div id="t1-hiwar" class="panel">
+    <div class="section-head">
+      <div class="section-icon">💬</div>
+      <div>
+        <div class="section-title">Mahārah Kalām (الحِوَارُ)</div>
+        <div class="section-desc">ابْنُ سِيْنَا (أَبُو الطِّبِّ) </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="hl-legend">
+        <div class="hl-item"><div class="hl-dot m"></div><span>Fi'il Ma'lum</span></div>
+        <div class="hl-item"><div class="hl-dot j"></div><span>Fi'il Majhul</span></div>
+      </div>
+      <h3>الحِوَار</h3>
+      <div class="hiwar-wrap">
+        <div class="hiwar-line">
+          <div class="hiwar-avatar av-a">أح</div>
+          <div class="hiwar-bubble">
+            <div class="hiwar-speaker">أَحْمَدُ</div>
+            <div class="ar">السَّلَامُ عَلَيْكُمْ يَا زَيْدُ، مَاذَا <span class="hl-malum">تَقْرَأُ</span>؟</div>
+          </div>
+        </div>
+        <div class="hiwar-line right">
+          <div class="hiwar-avatar av-b">زي</div>
+          <div class="hiwar-bubble">
+            <div class="hiwar-speaker">زَيْدٌ</div>
+            <div class="ar">وَعَلَيْكُمُ السَّلَامُ. <span class="hl-malum">قَرَأْتُ</span> كِتَابًا عَنْ تَارِيخِ الْعُلَمَاءِ الْمُسْلِمِينَ.</div>
+          </div>
+        </div>
+        <div class="hiwar-line">
+          <div class="hiwar-avatar av-a">أح</div>
+          <div class="hiwar-bubble">
+            <div class="hiwar-speaker">أَحْمَدُ</div>
+            <div class="ar">جَيِّدٌ جِدًّا! مَنْ هُوَ الْعَالِمُ الَّذِي <span class="hl-malum">تَقْرَأُ</span> عَنْهُ الآنَ؟</div>
+          </div>
+        </div>
+        <div class="hiwar-line right">
+          <div class="hiwar-avatar av-b">زي</div>
+          <div class="hiwar-bubble">
+            <div class="hiwar-speaker">زَيْدٌ</div>
+            <div class="ar"><span class="hl-malum">أَقْرَأُ</span> عَنْ "ابْنِ سِينَا". هَلْ <span class="hl-malum">تَعْرِفُ</span> أَيْنَ <span class="hl-majhul">وُلِدَ</span> ابْنُ سِينَا؟</div>
+          </div>
+        </div>
+        <div class="hiwar-line">
+          <div class="hiwar-avatar av-a">أح</div>
+          <div class="hiwar-bubble">
+            <div class="hiwar-speaker">أَحْمَدُ</div>
+            <div class="ar">نَعَمْ، <span class="hl-majhul">وُلِدَ</span> ابْنُ سِينَا فِي قَرْيَةِ "أَفْشَنَة" قُرْبَ "بُخَارَى". لَقَدْ <span class="hl-malum">كَانَ</span> ذَكِيًّا جِدًّا، أَلَيْسَ كَذَلِكَ؟</div>
+          </div>
+        </div>
+        <div class="hiwar-line right">
+          <div class="hiwar-avatar av-b">زي</div>
+          <div class="hiwar-bubble">
+            <div class="hiwar-speaker">زَيْدٌ</div>
+            <div class="ar">بَلَى، لَقَدْ <span class="hl-majhul">حُفِظَ</span> الْقُرْآنُ الْكَرِيمُ وَهُوَ فِي الْعَاشِرَةِ مِنْ عُمْرِهِ. ثُمَّ <span class="hl-malum">دَرَسَ</span> عُلُومًا كَثِيرَةً مِثْلَ الْفَلْسَفَةِ وَالطِّبِّ.</div>
+          </div>
+        </div>
+        <div class="hiwar-line">
+          <div class="hiwar-avatar av-a">أح</div>
+          <div class="hiwar-bubble">
+            <div class="hiwar-speaker">أَحْمَدُ</div>
+            <div class="ar">مَا شَاءَ اللهُ! وَمَا هُوَ أَشْهَرُ كِتَابٍ <span class="hl-malum">كَتَبَهُ</span> ابْنُ سِينَا؟</div>
+          </div>
+        </div>
+        <div class="hiwar-line right">
+          <div class="hiwar-avatar av-b">زي</div>
+          <div class="hiwar-bubble">
+            <div class="hiwar-speaker">زَيْدٌ</div>
+            <div class="ar">كِتَابُ "الْقَانُونِ فِي الطِّبِّ". هَذَا الْكِتَابُ عَظِيمٌ جِدًّا، حَتَّى <span class="hl-majhul">يُدَرَّسُ</span> هَذَا الْكِتَابُ فِي جَامِعَاتِ أُورُوبَّا لِقُرُونٍ طَوِيلَةٍ.</div>
+          </div>
+        </div>
+        <div class="hiwar-line">
+          <div class="hiwar-avatar av-a">أح</div>
+          <div class="hiwar-bubble">
+            <div class="hiwar-speaker">أَحْمَدُ</div>
+            <div class="ar">هَلْ هُنَاكَ كُتُبٌ أُخْرَى؟</div>
+          </div>
+        </div>
+        <div class="hiwar-line right">
+          <div class="hiwar-avatar av-b">زي</div>
+          <div class="hiwar-bubble">
+            <div class="hiwar-speaker">زَيْدٌ</div>
+            <div class="ar">نَعَمْ، لَقَدْ <span class="hl-majhul">أُلِّفَ</span> مِئَاتُ الْكُتُبِ فِي مَجَالَاتٍ مُخْتَلِفَةٍ، وَلَكِنَّ بَعْضَهَا <span class="hl-majhul">فُقِدَ</span> بِسَبَبِ الْحُرُوبِ.</div>
+          </div>
+        </div>
+        <div class="hiwar-line">
+          <div class="hiwar-avatar av-a">أح</div>
+          <div class="hiwar-bubble">
+            <div class="hiwar-speaker">أَحْمَدُ</div>
+            <div class="ar">شُكْرًا عَلَى الْمَعْلُومَاتِ يَا زَيْدُ. نَحْنُ <span class="hl-malum">نَفْتَخِرُ</span> بِهَذَا الْعَالِمِ الْمُسْلِمِ.</div>
+          </div>
+        </div>
+        <div class="hiwar-line right">
+          <div class="hiwar-avatar av-b">زي</div>
+          <div class="hiwar-bubble">
+            <div class="hiwar-speaker">زَيْدٌ</div>
+            <div class="ar">عَفْوًا، هَيَّا بِنَا <span class="hl-malum">نَجْتَهِدُ</span> فِي الدِّرَاسَةِ مِثْلَهُ!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ISTIMA -->
+  <div id="t1-istima" class="panel">
+    <div class="section-head">
+      <div class="section-icon">🎧</div>
+      <div>
+        <div class="section-title">Mahārah Istimā' </div>
+        <div class="section-desc">اِسْتَمِعْ جَيِّدًا ثُمَّ أَجِبْ عَنِ الأَسْئِلَةِ</div>
+      </div>
+    </div>
+    <div class="audio-player">
+      <div class="audio-title">Audio Istimā' — Tokoh 02</div>
+      <div class="audio-name">ابْنُ سِينَا — الشَّيْخُ الرَّئِيس</div>
+      <div class="audio-controls">
+        <button class="play-btn" onclick="togglePlay(1)" id="playbtn1">▶</button>
+        <div class="progress-wrap">
+          <div class="progress-bar" id="pbar1" onclick="seekAudio(1,event)"><div class="progress-fill" id="prog1"></div></div>
+          <div class="time-row"><span id="time1">0:00</span><span id="dur1">—</span></div>
+        </div>
+      </div>
+      <audio id="audio1"><source src="ibnu_sina.mp3" type="audio/mpeg"></audio>
+    </div>
+    <div class="card">
+      <div class="info-box"> <strong>Tugas Istimā':</strong> Dengarkan audio di atas, kemudian jawab pertanyaan berikut!</div>
+      <h3>أَسْئِلَةُ الاِسْتِمَاع</h3>
+      <div id="istima1-quiz"></div>
+    </div>
+  </div>
+
+  <!-- LATIHAN -->
+  <div id="t1-latihan" class="panel">
+    <div class="section-head">
+      <div class="section-icon">✏️</div>
+      <div>
+        <div class="section-title">Latihan Soal </div>
+        <div class="section-desc">Soal dari Qirā'ah, Hiwar, Istimā' & Kaidah. Nilai muncul otomatis!</div>
+      </div>
+    </div>
+    <div class="card"><div id="quiz1-container"></div></div>
+  </div>
+</div>
+
+<!-- ================================================================ -->
+<!-- KAIDAH NAHWU — TERPISAH -->
+<!-- ================================================================ -->
+<div id="tokoh-2" class="tokoh-content" style="display:none">
+  <div class="section-head">
+    <div class="section-icon">📐</div>
+    <div>
+      <div class="section-title">Kaidah Nahwu (مَبْنِي لِلْمَعْلُوم وَمَبْنِي لِلْمَجْهُول)</div>
+      <div class="section-desc">Penjelasan kaidah lengkap dari teks Imam Al-Bukhari & Ibnu Sina</div>
+    </div>
+  </div>
+
+  <div class="kaidah-nav">
+    <button class="k-btn active" onclick="switchKaidah('malum')">مَبْنِي لِلْمَعْلُوم</button>
+    <button class="k-btn" onclick="switchKaidah('majhul')">مَبْنِي لِلْمَجْهُول</button>
+    <button class="k-btn" onclick="switchKaidah('rumus')">Rumus Perubahan</button>
+    <button class="k-btn" onclick="switchKaidah('tabel')">Tabel Analisis Teks</button>
+    <button class="k-btn" onclick="switchKaidah('quiz-kaidah')">Kuis Kaidah ⚡</button>
+  </div>
+
+  <!-- MA'LUM -->
+  <div id="k-malum" class="k-panel active">
+    <div class="card">
+      <h3>مَبْنِي لِلْمَعْلُوم — Definisi & Rumus</h3>
+      <div class="def-box">
+        <p><strong>Definisi:</strong> Fi'il (kata kerja) yang fa'il-nya (pelakunya) <strong>DIKETAHUI</strong> dan disebutkan secara jelas dalam kalimat. Setara dengan kalimat aktif (imbuhan <em>me-</em>) dalam Bahasa Indonesia.</p>
+      </div>
+      <div class="rumus-grid">
+        <div class="rumus-card p">
+          <div class="rumus-label">Fi'il Madhi (Lampau)</div>
+          <div class="rumus-ar">فَعَلَ</div>
+          <div class="rumus-desc">Fathah — Fathah — Fathah<br>Contoh: كَتَبَ، رَحَلَ، جَمَعَ</div>
+        </div>
+        <div class="rumus-card p">
+          <div class="rumus-label">Fi'il Mudhari' (Sedang/Akan)</div>
+          <div class="rumus-ar">يَفْعَلُ</div>
+          <div class="rumus-desc">Huruf mudhara'ah ber-FATHAH<br>Contoh: يَكْتُبُ، يَدْرُسُ، يَقْرَأُ</div>
+        </div>
+      </div>
+      <h3>Struktur Kalimat Ma'lum</h3>
+      <div style="background:var(--gold-pale);border:1px solid var(--border2);border-radius:var(--radius-sm);padding:16px;text-align:center;margin:12px 0;">
+        <div style="font-family:'Amiri',serif;font-size:24px;direction:rtl;margin-bottom:8px;">الْفِعْلُ + الْفَاعِلُ (رَفْع) + الْمَفْعُولُ بِهِ (نَصْب)</div>
+        <div style="font-size:13px;color:var(--ink3);">Fi'il + Fa'il (rafa') + Maf'ul bih (nashab)</div>
+      </div>
+      <h3>Contoh dari Kedua Teks</h3>
+      <table class="fiil-table">
+        <thead><tr><th>Kalimat</th><th>Fi'il</th><th>Fa'il</th></tr></thead>
+        <tbody>
+          <tr><td class="ar-cell">نَشَأَ الْبُخَارِيُّ يَتِيمًا</td><td class="ar-cell"><span class="bm">نَشَأَ</span></td><td class="ar-cell">الْبُخَارِيُّ</td></tr>
+          <tr><td class="ar-cell">رَحَلَ إِلَى بِلَادٍ كَثِيرَةٍ</td><td class="ar-cell"><span class="bm">رَحَلَ</span></td><td class="ar-cell">البُخَارِيُّ (مستتر)</td></tr>
+          <tr><td class="ar-cell">جَمَعَ مِئَاتِ الآلَافِ مِنَ الأَحَادِيثِ</td><td class="ar-cell"><span class="bm">جَمَعَ</span></td><td class="ar-cell">الإِمَامُ (مستتر)</td></tr>
+          <tr><td class="ar-cell">أَتَمَّ حِفْظَ الْقُرْآنِ</td><td class="ar-cell"><span class="bm">أَتَمَّ</span></td><td class="ar-cell">ابْنُ سِينَا (مستتر)</td></tr>
+          <tr><td class="ar-cell">أَلَّفَ مَوْسُوعَتَهُ الْكُبْرَى</td><td class="ar-cell"><span class="bm">أَلَّفَ</span></td><td class="ar-cell">ابْنُ سِينَا</td></tr>
+          <tr><td class="ar-cell">يُدَرَّسُ... (ma'lum asal: دَرَّسَ)</td><td class="ar-cell"><span class="bm">دَرَّسَ</span></td><td class="ar-cell">الأَسَاتِذَةُ</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- MAJHUL -->
+  <div id="k-majhul" class="k-panel">
+    <div class="card">
+      <h3>مَبْنِي لِلْمَجْهُول — Definisi & Konsep</h3>
+      <div class="def-box teal">
+        <p><strong>Definisi:</strong> Fi'il yang fa'il-nya <strong>TIDAK DIKETAHUI</strong>, tidak disebutkan, atau sengaja dirahasiakan. Maf'ul bih (objek) naik pangkat menjadi <strong>Naibul Fa'il</strong> dengan harakat RAFA'. Setara dengan kalimat pasif (imbuhan <em>di-</em>) dalam Bahasa Indonesia.</p>
+      </div>
+      <h3>Mengapa Fa'il Tidak Disebutkan?</h3>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;">
+        <span style="background:var(--purple-light);color:var(--purple);padding:5px 12px;border-radius:999px;font-size:13px;">Tidak diketahui siapa pelakunya</span>
+        <span style="background:var(--teal-light);color:var(--teal);padding:5px 12px;border-radius:999px;font-size:13px;">Sudah diketahui secara umum</span>
+        <span style="background:var(--gold-light);color:var(--ink2);padding:5px 12px;border-radius:999px;font-size:13px;">Sengaja dirahasiakan</span>
+        <span style="background:var(--sage-light);color:var(--sage);padding:5px 12px;border-radius:999px;font-size:13px;">Fokus pada objek/perbuatan</span>
+      </div>
+      <h3>Naibul Fa'il (نَائِبُ الْفَاعِل)</h3>
+      <div class="def-box" style="border-color:var(--gold);background:var(--gold-pale);">
+        <p style="color:var(--ink2);">Naibul fa'il adalah kata yang menggantikan fa'il setelah fa'il dihilangkan. Asalnya maf'ul bih (nashab), lalu naik menjadi rafa'. Hukumnya WAJIB RAFA'.</p>
+      </div>
+      <h3>Contoh dari Kedua Teks</h3>
+      <table class="fiil-table">
+        <thead><tr><th>Fi'il Majhul</th><th>Jenis</th><th>Naibul Fa'il</th><th>Keterangan</th></tr></thead>
+        <tbody>
+          <tr><td class="ar-cell">وُلِدَ</td><td><span class="bj">Madhi Majhul</span></td><td class="ar-cell">البُخَارِيُّ / ابْنُ سِينَا</td><td>Pelaku = Allah (tidak disebutkan)</td></tr>
+          <tr><td class="ar-cell">يُعَدُّ</td><td><span class="bj">Mudhari' Majhul</span></td><td class="ar-cell">كِتَابُهُ</td><td>Pelaku = ulama umum (tidak perlu disebutkan)</td></tr>
+          <tr><td class="ar-cell">حُفِظَ</td><td><span class="bj">Madhi Majhul</span></td><td class="ar-cell">القُرْآنُ الكَرِيمُ</td><td>Fokus pada objek yang dihafal</td></tr>
+          <tr><td class="ar-cell">جُمِعَ</td><td><span class="bj">Madhi Majhul</span></td><td class="ar-cell">الحَدِيثُ الصَّحِيحُ</td><td>Pelaku sudah diketahui konteksnya</td></tr>
+          <tr><td class="ar-cell">يُسَمَّى</td><td><span class="bj">Mudhari' Majhul</span></td><td class="ar-cell">هَذَا الكِتَابُ</td><td>Pelaku = orang banyak (umum)</td></tr>
+          <tr><td class="ar-cell">يُدَرَّسُ</td><td><span class="bj">Mudhari' Majhul</span></td><td class="ar-cell">هَذَا الكِتَابُ</td><td>Diajarkan di universitas (pelaku = dosen)</td></tr>
+          <tr><td class="ar-cell">أُلِّفَ</td><td><span class="bj">Madhi Majhul</span></td><td class="ar-cell">مِئَاتُ الكُتُبِ</td><td>Penekanan pada hasil karya bukan pengarang</td></tr>
+          <tr><td class="ar-cell">فُقِدَ</td><td><span class="bj">Madhi Majhul</span></td><td class="ar-cell">بَعْضُهَا</td><td>Tidak diketahui siapa yang menghilangkan</td></tr>
+          <tr><td class="ar-cell">تُوُفِّيَ</td><td><span class="bj">Madhi Majhul</span></td><td>— (tersirat)</td><td>Pelaku = Allah (meninggal = dipanggil Allah)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- RUMUS -->
+  <div id="k-rumus" class="k-panel">
+    <div class="card">
+      <h3>Rumus Perubahan: Ma'lum → Majhul</h3>
+      <p style="font-size:14px;color:var(--ink3);margin-bottom:16px;line-height:1.7;">Ada 4 langkah mengubah kalimat ma'lum menjadi majhul:</p>
+      <div class="step-list">
+        <div class="step-item"><div class="step-num p">1</div><div class="step-body"><h4>Ubah harakat fi'il sesuai rumus</h4><p>Madhi: dhammah huruf pertama + kasrah huruf sebelum akhir (فَعَلَ → فُعِلَ)<br>Mudhari': dhammah huruf mudhara'ah + fathah huruf sebelum akhir (يَفْعَلُ → يُفْعَلُ)</p></div></div>
+        <div class="step-item"><div class="step-num p">2</div><div class="step-body"><h4>Hapus fa'il dari kalimat</h4><p>Fa'il dihilangkan karena tidak diketahui atau tidak perlu disebutkan</p></div></div>
+        <div class="step-item"><div class="step-num p">3</div><div class="step-body"><h4>Maf'ul bih naik menjadi Naibul Fa'il</h4><p>Harakat nashab → rafa'. Contoh: الدَّرْسَ (nashab) → الدَّرْسُ (rafa')</p></div></div>
+        <div class="step-item"><div class="step-num p">4</div><div class="step-body"><h4>Sesuaikan fi'il dengan naibul fa'il</h4><p>Jika naibul fa'il muannats (perempuan/benda feminin), tambahkan ت di akhir fi'il</p></div></div>
+      </div>
+      <h3 style="margin-top:18px">Contoh Perubahan Fi'il Madhi</h3>
+      <div class="tf-row"><div class="tf-box p">كَتَبَ</div><div class="tf-arrow">→</div><div class="tf-box t">كُتِبَ</div><div class="tf-note">كَ fathah → كُ dhammah | تَ fathah → تِ kasrah</div></div>
+      <div class="tf-row"><div class="tf-box p">جَمَعَ</div><div class="tf-arrow">→</div><div class="tf-box t">جُمِعَ</div><div class="tf-note">جَ fathah → جُ dhammah | مَ fathah → مِ kasrah</div></div>
+      <div class="tf-row"><div class="tf-box p">رَحَلَ</div><div class="tf-arrow">→</div><div class="tf-box t">رُحِلَ</div><div class="tf-note">رَ fathah → رُ dhammah | حَ fathah → حِ kasrah</div></div>
+      <div class="tf-row"><div class="tf-box p">أَلَّفَ</div><div class="tf-arrow">→</div><div class="tf-box t">أُلِّفَ</div><div class="tf-note">أَ fathah → أُ dhammah | لَّ fathah → لِّ kasrah (fi'il mazid)</div></div>
+      <h3 style="margin-top:18px">Contoh Perubahan Fi'il Mudhari'</h3>
+      <div class="tf-row"><div class="tf-box p">يَكْتُبُ</div><div class="tf-arrow">→</div><div class="tf-box t">يُكْتَبُ</div><div class="tf-note">يَ fathah → يُ dhammah | تُ dhammah → تَ fathah</div></div>
+      <div class="tf-row"><div class="tf-box p">يَدْرُسُ</div><div class="tf-arrow">→</div><div class="tf-box t">يُدْرَسُ</div><div class="tf-note">يَ fathah → يُ dhammah | رُ dhammah → رَ fathah</div></div>
+      <div class="tf-row"><div class="tf-box p">يُسَمِّي</div><div class="tf-arrow">→</div><div class="tf-box t">يُسَمَّى</div><div class="tf-note">يُ sudah dhammah (fi'il mazid) | مِّ kasrah → مَّ fathah</div></div>
+    </div>
+  </div>
+
+  <!-- TABEL ANALISIS -->
+  <div id="k-tabel" class="k-panel">
+    <div class="card">
+      <h3>Tabel Analisis Seluruh Fi'il dalam Kedua Teks</h3>
+      <p style="font-size:13px;color:var(--ink3);margin-bottom:14px;">Semua fi'il bergaris bawah dalam teks Qirā'ah dan Hiwar dianalisis di sini:</p>
+      <table class="fiil-table">
+        <thead><tr><th>Fi'il</th><th>Jenis</th><th>Sumber</th><th>Asal (Ma'lum)</th><th>Fa'il / Naibul Fa'il</th></tr></thead>
+        <tbody>
+          <tr><td class="ar-cell">وُلِدَ</td><td><span class="bj">Madhi Majhul</span></td><td>Qirā'ah (keduanya)</td><td class="ar-cell">وَلَدَ</td><td>الإِمَامُ / ابْنُ سِينَا (naibul fa'il)</td></tr>
+          <tr><td class="ar-cell">يُعَدُّ</td><td><span class="bj">Mudhari' Majhul</span></td><td>Qirā'ah (keduanya)</td><td class="ar-cell">عَدَّ</td><td>كِتَابُهُ (naibul fa'il)</td></tr>
+          <tr><td class="ar-cell">تُوُفِّيَ</td><td><span class="bj">Madhi Majhul</span></td><td>Qirā'ah (keduanya)</td><td class="ar-cell">وَفَّى</td><td>الإِمَامُ / ابْنُ سِينَا (naibul fa'il)</td></tr>
+          <tr><td class="ar-cell">نَشَأَ / بَلَغَ</td><td><span class="bm">Madhi Ma'lum</span></td><td>Qirā'ah Bukhari</td><td class="ar-cell">نَشَأَ / بَلَغَ</td><td>البُخَارِيُّ (fa'il)</td></tr>
+          <tr><td class="ar-cell">أَتَمَّ / أَتْقَنَ</td><td><span class="bm">Madhi Ma'lum</span></td><td>Qirā'ah (keduanya)</td><td class="ar-cell">أَتَمَّ / أَتْقَنَ</td><td>البُخَارِيُّ / ابْنُ سِينَا (fa'il)</td></tr>
+          <tr><td class="ar-cell">أَلَّفَ / تَرَكَ</td><td><span class="bm">Madhi Ma'lum</span></td><td>Qirā'ah Ibnu Sina</td><td class="ar-cell">أَلَّفَ / تَرَكَ</td><td>ابْنُ سِينَا (fa'il)</td></tr>
+          <tr><td class="ar-cell">يُقْصَدُ</td><td><span class="bj">Mudhari' Majhul</span></td><td>Qirā'ah Ibnu Sina</td><td class="ar-cell">قَصَدَ</td><td>Ibnu Sina menjadi naibul fa'il</td></tr>
+          <tr><td class="ar-cell">حُفِظَ</td><td><span class="bj">Madhi Majhul</span></td><td>Hiwar (keduanya)</td><td class="ar-cell">حَفِظَ</td><td>القُرْآنُ (naibul fa'il, rafa')</td></tr>
+          <tr><td class="ar-cell">جُمِعَ</td><td><span class="bj">Madhi Majhul</span></td><td>Hiwar Bukhari</td><td class="ar-cell">جَمَعَ</td><td>الحَدِيثُ (naibul fa'il)</td></tr>
+          <tr><td class="ar-cell">يُسَمَّى</td><td><span class="bj">Mudhari' Majhul</span></td><td>Hiwar Bukhari</td><td class="ar-cell">سَمَّى</td><td>هَذَا الكِتَابُ (naibul fa'il)</td></tr>
+          <tr><td class="ar-cell">يُدَرَّسُ</td><td><span class="bj">Mudhari' Majhul</span></td><td>Hiwar Ibnu Sina</td><td class="ar-cell">دَرَّسَ</td><td>هَذَا الكِتَابُ (naibul fa'il)</td></tr>
+          <tr><td class="ar-cell">أُلِّفَ / فُقِدَ</td><td><span class="bj">Madhi Majhul</span></td><td>Hiwar Ibnu Sina</td><td class="ar-cell">أَلَّفَ / فَقَدَ</td><td>مِئَاتُ الكُتُبِ / بَعْضُهَا</td></tr>
+          <tr><td class="ar-cell">رَحَلَ / كَتَبَ</td><td><span class="bm">Madhi Ma'lum</span></td><td>Hiwar (keduanya)</td><td class="ar-cell">رَحَلَ / كَتَبَ</td><td>البُخَارِيُّ / زَيْدٌ (fa'il)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- KUIS KAIDAH -->
+  <div id="k-quiz-kaidah" class="k-panel">
+    <div class="card">
+      <h3>⚡ Kuis Kaidah — Uji Pemahamanmu!</h3>
+      <div id="kaidah-quiz-container"></div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <span class="footer-ar">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ</span>
+  <div class="footer-main">Modul Pembelajaran Bahasa Arab — Kelas XII Madrasah Aliyah</div>
+  <div class="footer-collab">
+    <span class="footer-main" style="font-size:13px;font-weight:400;color:var(--ink3);">Dipersembahkan oleh</span>
+    <span class="collab-badge"> MAN 1 Mojokerto</span>
+    <span class="collab-x">×</span>
+    <span class="collab-badge">🎓 MBKM UINSA 2026</span>
+  </div>
+</footer>
+
+<script>
+// ================================================================
+// DATA SOAL
+// ================================================================
+const ISTIMA_Q = {
+  0: [
+    { type:'pg', q:'Di kota manakah Imam Al-Bukhari dilahirkan?', arabic:'أَيْنَ وُلِدَ الإِمَامُ البُخَارِيُّ؟', opts:['بَغْدَاد (Baghdad)','الْقَاهِرَة (Kairo)','بُخَارَى (Bukhara)','مَكَّة (Makkah)'], ans:2, fb:'Imam Al-Bukhari lahir di kota بُخَارَى (Bukhara) pada tahun 194 H.' },
+    { type:'pg', q:'Berapa lama Imam Bukhari menyusun kitab Shahih-nya?', arabic:'كَمْ سَنَةً أَمْضَى الإِمَامُ فِي تَأْلِيفِ الجَامِعِ الصَّحِيحِ؟', opts:['6 tahun','10 tahun','16 tahun','20 tahun'], ans:2, fb:'Imam Bukhari menghabiskan 16 tahun (سِتَّةَ عَشَرَ عَامًا) untuk menyusun kitab Jami\' Ash-Shahih.' },
+    { type:'pg', q:'Kata وُلِدَ dalam audio adalah fi\'il jenis apa?', arabic:'وُلِدَ الإِمَامُ البُخَارِيُّ فِي مَدِينَةِ بُخَارَى', opts:['Madhi Ma\'lum','Mudhari\' Ma\'lum','Madhi Majhul','Mudhari\' Majhul'], ans:2, fb:'وُلِدَ = fi\'il madhi majhul. Ciri: huruf pertama dhammah (وُ) + sebelum akhir kasrah (لِ). Naibul fa\'il-nya: البُخَارِيُّ.' },
+    { type:'pg', q:'Apa yang dilakukan Imam Bukhari sebelum menulis setiap hadits dalam kitabnya?', arabic:'', opts:['Membaca Al-Qur\'an 1 juz','Sholat istikharah 2 rakaat','Berpuasa terlebih dahulu','Meminta izin gurunya'], ans:1, fb:'Teks menyebutkan: صَلَّى صَلَاةَ الاسْتِخَارَةِ رَكْعَتَيْنِ رَاجِيًا مِنَ اللهِ الهُدَى — beliau sholat istikharah 2 rakaat.' },
+    { type:'pg', q:'Apa naibul fa\'il dari kalimat: حُظِيَ هَذَا الكِتَابُ بِقَبُولٍ وَاسِعٍ؟', arabic:'حُظِيَ هَذَا الكِتَابُ بِقَبُولٍ وَاسِعٍ', opts:['حُظِيَ','بِقَبُولٍ','هَذَا الكِتَابُ','وَاسِعٍ'], ans:2, fb:'هَذَا الكِتَابُ adalah naibul fa\'il — berharakat rafa\' karena fi\'il حُظِيَ adalah majhul.' },
+  ],
+  1: [
+    { type:'pg', q:'Ibnu Sina dikenal dengan gelar apa?', arabic:'بِمَ يُعْرَفُ ابْنُ سِينَا؟', opts:['أَبُو الطِّبِّ','الشَّيْخُ الرَّئِيس','أَمِيرُ الأَطِبَّاء','كِلَاهُمَا (b dan c)'], ans:3, fb:'Ibnu Sina dikenal dengan gelar الشَّيْخُ الرَّئِيس (dalam teks qiro\'ah) dan أَبُو الطِّبِّ (dalam hiwar) sekaligus.' },
+    { type:'pg', q:'Pada usia berapa Ibnu Sina sudah menjadi dokter yang didatangi pasien?', arabic:'فِي أَيِّ سِنٍّ أَصْبَحَ ابْنُ سِينَا طَبِيبًا يَقْصِدُهُ النَّاسُ؟', opts:['10 tahun','13 tahun','16 tahun','20 tahun'], ans:2, fb:'Teks menyebutkan: أَصْبَحَ طَبِيبًا بَارِعًا يُقْصَدُ مِنَ النَّاسِ فِي سِنِّ السَّادِسَةَ عَشْرَةَ (usia 16 tahun).' },
+    { type:'pg', q:'Di kota manakah Ibnu Sina wafat?', arabic:'فِي أَيِّ مَدِينَةٍ تُوُفِّيَ ابْنُ سِينَا؟', opts:['بُخَارَى','بَغْدَاد','هَمَذَان','أَفْشَنَة'], ans:2, fb:'Teks menyebutkan: تُوُفِّيَ فِي مَدِينَةِ هَمَذَانَ (kota Hamadan, sekarang Iran).' },
+    { type:'pg', q:'Berapa jumlah karya tulis (mؤَلَّف) yang ditinggalkan Ibnu Sina?', arabic:'كَمْ مُؤَلَّفًا تَرَكَ ابْنُ سِينَا لِلْبَشَرِيَّةِ؟', opts:['Lebih dari 100','Lebih dari 200','Tepat 276','Lebih dari 276'], ans:3, fb:'Teks: إِرْثًا ضَخْمًا يَتَجَاوَزُ مِائَتَيْنِ وَسِتَّةً وَسَبْعِينَ مُؤَلَّفًا (melampaui 276 karya tulis).' },
+    { type:'pg', q:'Kata يُدَرَّسُ dalam hiwar adalah fi\'il jenis apa?', arabic:'يُدَرَّسُ هَذَا الكِتَابُ فِي جَامِعَاتِ أُورُوبَّا', opts:['Madhi Ma\'lum','Mudhari\' Ma\'lum','Madhi Majhul','Mudhari\' Majhul'], ans:3, fb:'يُدَرَّسُ = fi\'il mudhari\' majhul. Ciri: huruf mudhara\'ah (يُ) dhammah + sebelum akhir (رَ) fathah. Naibul fa\'il: هَذَا الكِتَابُ.' },
+  ]
+};
+
+const LATIHAN_Q = {
+  0: [
+    { type:'pg', sumber:'qiro', q:'Dari teks qirā\'ah, mengapa Imam Bukhari dapat menguasai ilmu hadits sejak kecil?', arabic:'', opts:['Karena hartanya yang melimpah','Karena didukung ayahnya yang ulama','Karena ibunya mendorongnya ke arah ilmu','Karena tinggal di kota besar'], ans:2, fb:'Teks menyebutkan: نَشَأَ الْبُخَارِيُّ يَتِيمًا تَحْتَ رِعَايَةِ وَالِدَتِهِ الَّتِي كَانَتِ السَّبَبَ الأَوَّلَ فِي تَوْجِيهِهِ نَحْوَ الْعِلْمِ.' },
+    { type:'pg', sumber:'qiro', q:, arabic:'كَمِ الحَدِيثَ جَمَعَ الإِمَامُ البُخَارِيُّ؟', opts:['مِئَةُ أَلْفٍ (100.000)','ثَلَاثُمِئَةِ أَلْفٍ (300.000)','أَرْبَعُمِئَةِ أَلْفٍ (400.000)','سِتُّمِئَةِ أَلْفٍ (600.000)'], ans:3, fb:'Teks: جَمَعَ مِئَاتِ الآلَافِ (حَوَالَيْ سِتِّمِئَةِ أَلْفِ حَدِيثٍ) — sekitar 600.000 hadits.' },
+    { type:'pg', sumber:'hiwar', q:'Dalam hiwar, Zaid menyatakan bahwa Al-Qur\'an dihafal Imam Bukhari pada usia...', arabic:'لَقَدْ حُفِظَ القُرْآنُ الكَرِيمُ وَهُوَ فِي ___', opts:['السَّابِعَة (7 tahun)','الثَّامِنَة (8 tahun)','الْعَاشِرَة (10 tahun)','الثَّانِيَة عَشَرَة (12 tahun)'], ans:2, fb:'Dalam hiwar: لَقَدْ حُفِظَ القُرْآنُ الكَرِيمُ وَهُوَ فِي العَاشِرَةِ مِنْ عُمْرِهِ (usia 10 tahun).' },
+    { type:'pg', sumber:'hiwar', q:'Kata يُسَمَّى dalam hiwar (يُسَمَّى هَذَا الكِتَابُ) adalah fi\'il jenis...', arabic:'يُسَمَّى هَذَا الكِتَابُ بِـ صَحِيحِ البُخَارِيِّ', opts:['Madhi Ma\'lum','Mudhari\' Ma\'lum','Madhi Majhul','Mudhari\' Majhul'], ans:3, fb:'يُسَمَّى = fi\'il mudhari\' majhul dari سَمَّى. Huruf mudhara\'ah يُ dhammah. Naibul fa\'il: هَذَا الكِتَابُ (rafa\').' },
+    { type:'pg', sumber:'istima', q:'Dari istimā\', Imam Bukhari wafat di desa mana?', arabic:'', opts:['Afshana','Bukhara','Khartank','Samarkand'], ans:2, fb:'Teks qirā\'ah: تُوُفِّيَ فِي قَرْيَةِ "خَرْتَنْك" (Khartank) بِالْقُرْبِ مِنْ سَمَرْقَنْدَ.' },
+    { type:'fill', sumber:'kaidah', q:'Ubah fi\'il madhi ini ke majhul!', sentence:'رَحَلَ → ___', ans:'رُحِلَ', hint:'Dhammah awal + kasrah sebelum akhir', fb:'رُحِلَ — رَ fathah → رُ dhammah | حَ fathah → حِ kasrah.' },
+    { type:'fill', sumber:'kaidah', q:'Ubah fi\'il mudhari\' ini ke majhul!', sentence:'يَكْتُبُ → ___', ans:'يُكْتَبُ', hint:'Dhammah huruf mudhara\'ah + fathah sebelum akhir', fb:'يُكْتَبُ — يَ fathah → يُ dhammah | تُ dhammah → تَ fathah.' },
+    { type:'pg', sumber:'kaidah', q:'Mana naibul fa\'il yang benar dari: كُتِبَ الدَّرْسُ؟', arabic:'كُتِبَ الدَّرْسُ', opts:['كُتِبَ','الدَّرْسُ','Tidak ada naibul fa\'il','الدَّرْسَ'], ans:1, fb:'الدَّرْسُ (rafa\') adalah naibul fa\'il. Asalnya مفعول به dengan harakat nashab (الدَّرْسَ), lalu naik menjadi rafa\' setelah fa\'il dihilangkan.' },
+    { type:'essay', sumber:'kitabah', q:'Temukan 3 fi\'il majhul dalam teks qirā\'ah Imam Bukhari! Tuliskan fi\'il-nya, asal kata (ma\'lum), dan naibul fa\'il-nya!', arabic:'اِبْحَثْ عَنْ ثَلَاثَةِ أَفْعَالٍ مَجْهُولَةٍ مِنْ نَصِّ الإِمَامِ البُخَارِيِّ!', hint:'Cari fi\'il dengan ciri harakat dhammah di awal (madhi) atau dhammah mudhara\'ah (mudhari\'). Contoh: وُلِدَ، يُعَدُّ، تُوُفِّيَ' },
+    { type:'essay', sumber:'kitabah', q:'Ubah 3 kalimat berikut dari ma\'lum menjadi majhul, lengkap dengan naibul fa\'il-nya!\n①  كَتَبَ الطَّالِبُ الدَّرْسَ\n②  جَمَعَ الإِمَامُ الأَحَادِيثَ\n③  يَقْرَأُ الأُسْتَاذُ الكِتَابَ', arabic:'', hint:'Ingat: ubah fi\'il → hapus fa\'il → ubah maf\'ul bih menjadi naibul fa\'il (harakat rafa\')' },
+  ],
+  1: [
+    { type:'pg', sumber:'qiro', q:'Dari teks qirā\'ah, apa yang membuat Ibnu Sina bisa masuk perpustakaan kerajaan?', arabic:'', opts:['Karena keluarganya bangsawan','Karena berhasil menyembuhkan sultan Bukhara','Karena menghafal Al-Qur\'an','Karena menulis buku terkenal'], ans:1, fb:'Teks: بَعْدَ نَجَاحِهِ الْمُذْهِلِ فِي عِلَاجِ سُلْطَانِ بُخَارَى مِمَّا مَكَّنَهُ مِنْ دُخُولِ الْمَكْتَبَاتِ الْمَلَكِيَّةِ.' },
+    { type:'pg', sumber:'qiro', q:'Pada usia berapa Ibnu Sina menguasai Al-Qur\'an dan ilmu bahasa Arab?', arabic:'فِي أَيِّ سِنٍّ أَتَمَّ ابْنُ سِينَا حِفْظَ الْقُرْآنِ؟', opts:['قَبْلَ الثَّامِنَة (sebelum 8 tahun)','قَبْلَ الْعَاشِرَة (sebelum 10 tahun)','الثَّالِثَةَ عَشَرَة (13 tahun)','السَّادِسَةَ عَشَرَة (16 tahun)'], ans:1, fb:'Teks: أَتَمَّ حِفْظَ الْقُرْآنِ الْكَرِيمِ وَأَتْقَنَ عُلُومَ اللُّغَةِ وَالأَدَبِ قَبْلَ أَنْ يَبْلُغَ الْعَاشِرَةَ مِنْ عُمْرِهِ.' },
+    { type:'pg', sumber:'hiwar', q:'Dalam hiwar, kata أُلِّفَ (أُلِّفَ مِئَاتُ الكُتُبِ) termasuk...', arabic:'لَقَدْ أُلِّفَ مِئَاتُ الكُتُبِ فِي مَجَالَاتٍ مُخْتَلِفَةٍ', opts:['Madhi Ma\'lum','Mudhari\' Ma\'lum','Madhi Majhul','Mudhari\' Majhul'], ans:2, fb:'أُلِّفَ = fi\'il madhi majhul dari أَلَّفَ. Ciri: أُ dhammah + لِّ kasrah. Naibul fa\'il: مِئَاتُ الكُتُبِ (rafa\').' },
+    { type:'pg', sumber:'hiwar', q:'Kata فُقِدَ dalam hiwar (فُقِدَ بِسَبَبِ الحُرُوبِ) — apa naibul fa\'il-nya?', arabic:'وَلَكِنَّ بَعْضَهَا فُقِدَ بِسَبَبِ الحُرُوبِ', opts:['فُقِدَ','الحُرُوبِ','بَعْضُهَا','بِسَبَبِ'], ans:2, fb:'بَعْضُهَا adalah naibul fa\'il (ganti rugi dari مَفْعُول به). Berharakat rafa\' karena fi\'il فُقِدَ adalah majhul.' },
+    { type:'pg', sumber:'istima', q:'Dari audio istimā\', apa penemuan Ibnu Sina terkait penyakit?', arabic:'', opts:['Menemukan vaksin pertama','Menemukan bahwa penyakit menular melalui udara','Menemukan operasi jantung','Menemukan obat kanker'], ans:1, fb:'Teks qirā\'ah menyebutkan: اكْتِشَافِ انْتِقَالِ العَدْوَى عَبْرَ الهَوَاءِ — menemukan penularan penyakit melalui udara.' },
+    { type:'fill', sumber:'kaidah', q:'Ubah fi\'il madhi ini ke majhul!', sentence:'أَلَّفَ → ___', ans:'أُلِّفَ', hint:'Fi\'il mazid: dhammah awal أُ + kasrah sebelum akhir لِّ', fb:'أُلِّفَ — أَ fathah → أُ dhammah | لَّ fathah → لِّ kasrah (fi\'il mazid babul taf\'il).' },
+    { type:'fill', sumber:'kaidah', q:'Ubah fi\'il mudhari\' ini ke majhul!', sentence:'يُدَرِّسُ → ___', ans:'يُدَرَّسُ', hint:'Fi\'il mazid mudhari\': dhammah mudhara\'ah sudah ada, ubah sebelum akhir ke fathah', fb:'يُدَرَّسُ — يُ sudah dhammah | رِّ kasrah → رَّ fathah. Naibul fa\'il: هَذَا الكِتَابُ.' },
+    { type:'pg', sumber:'kaidah', q:'Manakah kalimat MAJHUL yang paling benar dari: أَلَّفَ ابْنُ سِينَا الكِتَابَ؟', arabic:'أَلَّفَ ابْنُ سِينَا الكِتَابَ', opts:['أَلَّفَ الكِتَابُ','أُلِّفَ الكِتَابُ','أُلِّفَ الكِتَابَ','يُؤَلَّفُ الكِتَابُ'], ans:1, fb:'أُلِّفَ الكِتَابُ — fi\'il diubah ke majhul (أُلِّفَ), fa\'il ابْنُ سِينَا dihapus, الكِتَابَ (nashab) naik menjadi الكِتَابُ (rafa\') sebagai naibul fa\'il.' },
+    { type:'essay', sumber:'kitabah', q:'Temukan minimal 4 fi\'il majhul dalam teks qirā\'ah dan hiwar Ibnu Sina! Tuliskan masing-masing fi\'il, asal ma\'lum-nya, dan naibul fa\'il-nya!', arabic:'اِبْحَثْ عَنِ الأَفْعَالِ الْمَجْهُولَةِ مِنْ نَصَّيْ ابْنِ سِينَا!', hint:'Perhatikan fi\'il yang bergaris bawah hijau dalam teks. Contoh yang bisa kamu cari: وُلِدَ، يُعَدُّ، يُقْصَدُ، يُدَرَّسُ، أُلِّفَ، فُقِدَ' },
+    { type:'essay', sumber:'kitabah', q:'Tulis 3-4 kalimat bahasa Arab tentang Ibnu Sina menggunakan minimal 2 fi\'il ma\'lum dan 2 fi\'il majhul! (boleh berupa cerita singkat)', arabic:'اِكْتُبْ جُمَلًا عَنِ ابْنِ سِينَا تَشْتَمِلُ عَلَى أَفْعَالٍ مَعْلُومَةٍ وَمَجْهُولَةٍ!', hint:'Gunakan fi\'il seperti: وُلِدَ، أَلَّفَ، يُعَدُّ، تُوُفِّيَ، دَرَسَ، تُرْجِمَ في كتاباتك.' },
+  ]
+};
+
+const KAIDAH_Q = [
+  { q:'Mana fi\'il MADHI MAJHUL yang benar?', arabic:'', opts:['كَتَبَ','كُتِبَ','يَكْتُبُ','يُكْتَبُ'], ans:1, fb:'كُتِبَ = madhi majhul. Ciri khas: huruf pertama dhammah (كُ) + huruf sebelum akhir kasrah (تِ).' },
+  { q:'Mana fi\'il MUDHARI\' MAJHUL yang benar?', arabic:'', opts:['يَنْصُرُ','نَصَرَ','يُنْصَرُ','نُصِرَ'], ans:2, fb:'يُنْصَرُ = mudhari\' majhul. Ciri: huruf mudhara\'ah يُ dhammah + sebelum akhir صَ fathah.' },
+  { q:'Apa naibul fa\'il dari kalimat: قُرِئَ الكِتَابُ؟', arabic:'قُرِئَ الكِتَابُ', opts:['قُرِئَ','الكِتَابُ','لَا نَائِبَ فَاعِلَ','الكِتَابَ'], ans:1, fb:'الكِتَابُ adalah naibul fa\'il (rafa\'). Asalnya الكِتَابَ (nashab sebagai maf\'ul bih), naik menjadi rafa\' setelah fa\'il dihilangkan.' },
+  { q:'Ubah كَتَبَ مُحَمَّدٌ الرِّسَالَةَ ke majhul — mana yang BENAR?', arabic:'كَتَبَ مُحَمَّدٌ الرِّسَالَةَ', opts:['كَتَبَ الرِّسَالَةُ','كُتِبَ الرِّسَالَةَ','كُتِبَتِ الرِّسَالَةُ','كُتِبَ الرِّسَالَةُ'], ans:3, fb:'كُتِبَ الرِّسَالَةُ — fi\'il ke majhul (كُتِبَ), fa\'il مُحَمَّدٌ dihapus, الرِّسَالَةَ (nashab) → الرِّسَالَةُ (rafa\' sebagai naibul fa\'il). Catatan: karena الرِّسَالَةُ muannats, bisa juga كُتِبَتِ الرِّسَالَةُ.' },
+  { q:'Kata تُوُفِّيَ dalam teks (تُوُفِّيَ الإِمَامُ) adalah...', arabic:'تُوُفِّيَ الإِمَامُ رَحِمَهُ اللهُ', opts:['Madhi Ma\'lum fi\'il tsulasi','Madhi Majhul fi\'il tsulasi mazid','Mudhari\' Majhul','Madhi Ma\'lum fi\'il mazid'], ans:1, fb:'تُوُفِّيَ = madhi majhul dari وَفَّى (fi\'il tsulasi mazid babul taf\'il). الإِمَامُ = naibul fa\'il (rafa\'). Digunakan untuk "wafat" karena pelakunya Allah, tidak disebutkan.' },
+  { q:'Perbedaan utama harakat fi\'il MADHI ma\'lum vs majhul?', arabic:'', opts:['Ma\'lum: kasrah awal | Majhul: dhammah awal','Ma\'lum: dhammah awal | Majhul: fathah awal','Ma\'lum: fathah awal | Majhul: dhammah awal + kasrah sebelum akhir','Tidak ada perbedaan'], ans:2, fb:'Madhi ma\'lum: fathah di semua harakat pokok (فَعَلَ) | Madhi majhul: dhammah huruf pertama + kasrah huruf sebelum akhir (فُعِلَ).' },
+  { q:'Manakah yang BUKAN alasan pelaku tidak disebutkan dalam kalimat majhul?', arabic:'', opts:['Pelaku tidak diketahui','Pelaku sudah diketahui umum','Ingin menonjolkan pelaku','Fokus pada objek/perbuatan'], ans:2, fb:'Dalam kalimat majhul, pelaku TIDAK disebutkan justru karena: tidak diketahui, sudah umum, sengaja disembunyikan, atau fokus pada objek. Bukan untuk menonjolkan pelaku.' },
+];
+
+// ================================================================
+// STATE
+// ================================================================
+let activeTokoh = 0, activeSkill = 'qiroah';
+const STATE = {
+  l: { 0:{ans:{},fill:{},es:{}}, 1:{ans:{},fill:{},es:{}} },
+  i: { 0:{ans:{},fill:{},es:{}}, 1:{ans:{},fill:{},es:{}} },
+  k: { ans:{} }
+};
+
+// ================================================================
+// NAVIGATION
+// ================================================================
+function switchTokoh(idx) {
+  activeTokoh = idx;
+  document.querySelectorAll('.tokoh-tab').forEach((t,i)=>t.classList.toggle('active',i===idx));
+  document.querySelectorAll('.tokoh-content').forEach((c,i)=>c.style.display=i===idx?'block':'none');
+  const skillNav = document.getElementById('skill-nav');
+  skillNav.style.display = idx === 2 ? 'none' : 'flex';
+  if(idx < 2) switchSkill(activeSkill);
+  if(idx === 2) renderKaidahQuiz();
+}
+
+function switchSkill(skill) {
+  activeSkill = skill;
+  document.querySelectorAll('.skill-btn').forEach(b=>b.classList.toggle('active',b.getAttribute('onclick').includes("'"+skill+"'")));
+  const tok = document.getElementById('tokoh-'+activeTokoh);
+  if(!tok) return;
+  tok.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  const panel = document.getElementById('t'+activeTokoh+'-'+skill);
+  if(panel) panel.classList.add('active');
+  if(skill==='latihan') renderQuiz(activeTokoh,'l','quiz'+activeTokoh+'-container',LATIHAN_Q[activeTokoh]);
+  if(skill==='istima') renderQuiz(activeTokoh,'i','istima'+activeTokoh+'-quiz',ISTIMA_Q[activeTokoh]);
+}
+
+function switchKaidah(section) {
+  ['malum','majhul','rumus','tabel','quiz-kaidah'].forEach(s=>{
+    const el=document.getElementById('k-'+s);
+    if(el) el.classList.toggle('active',s===section);
+  });
+  document.querySelectorAll('.k-btn').forEach((b,i)=>{
+    const secs=['malum','majhul','rumus','tabel','quiz-kaidah'];
+    b.classList.toggle('active',secs[i]===section);
+  });
+  if(section==='quiz-kaidah') renderKaidahQuiz();
+}
+
+// ================================================================
+// RENDER QUIZ
+// ================================================================
+function renderQuiz(tokoh,sk,cid,questions) {
+  const c=document.getElementById(cid);
+  if(!c)return;
+  const st=STATE[sk][tokoh];
+  const prefix=sk+tokoh;
+  const sumberLabel={qiro:'Qirā\'ah',hiwar:'Hiwar',istima:'Istimā\'',kaidah:'Kaidah',kitabah:'Kitābah'};
+  const sumberClass={qiro:'qiro',hiwar:'hiwar',istima:'istima',kaidah:'kaidah',kitabah:'kitabah'};
+  let html='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;flex-wrap:wrap;gap:8px;">'
+    +'<div style="font-size:13px;color:var(--ink3)">'+questions.length+' soal</div>'
+    +'<div style="display:flex;gap:6px;flex-wrap:wrap;">';
+  const types=['pg','fill','essay'];const labels=['PG','Isian','Essay'];
+  types.forEach((t,i)=>{const n=questions.filter(q=>q.type===t).length;if(n)html+=`<span style="font-size:12px;padding:3px 10px;border-radius:999px;background:var(--cream2);color:var(--ink3)">${labels[i]}: ${n}</span>`;});
+  html+='</div></div>';
+  questions.forEach((q,qi)=>{
+    const qid=prefix+'_'+qi;
+    const ans=st.ans[qid];
+    const src=q.sumber||'';
+    html+=`<div class="q-block">`;
+    html+=`<div class="q-num">Soal ${qi+1}<span class="q-sumber ${sumberClass[src]||''}">${sumberLabel[src]||''}</span></div>`;
+    html+=`<div class="q-text">${q.q.replace(/\n/g,'<br>')}</div>`;
+    if(q.arabic) html+=`<div class="q-arabic">${q.arabic}</div>`;
+    if(q.type==='pg'){
+      const letters=['A','B','C','D'];
+      html+=`<div class="opts">`;
+      q.opts.forEach((o,oi)=>{
+        let cls='';
+        if(ans!==undefined){if(oi===q.ans)cls='correct';else if(oi===ans)cls='wrong';}
+        html+=`<button class="opt ${cls}" onclick="ansQ('${qid}',${oi},${q.ans},'${sk}',${tokoh},'${cid}')" ${ans!==undefined?'disabled':''}><span class="opt-letter">${letters[oi]}</span>${o}</button>`;
+      });
+      html+=`</div>`;
+      if(ans!==undefined) html+=`<div class="q-feedback show ${ans===q.ans?'correct':'wrong'}">${ans===q.ans?'✓ Benar! ':'✗ Salah. '}${q.fb}</div>`;
+      else html+=`<div class="q-feedback" id="fb_${qid}"></div>`;
+    } else if(q.type==='fill'){
+      const sv=st.fill[qid]||'';const ck=ans!==undefined;
+      const sent=q.sentence.replace('___',`<input class="fill-input ${ck?(ans===1?'correct':'wrong'):''}" id="fi_${qid}" type="text" value="${sv}" placeholder="..." ${ck?'disabled':''} dir="rtl">`);
+      html+=`<div class="fill-sentence">${sent}</div>`;
+      if(!ck) html+=`<button class="btn-submit" onclick="chkFill('${qid}','${q.ans}','${sk}',${tokoh},'${cid}')" style="margin-top:8px">Periksa ✓</button>`;
+      if(ck) html+=`<div class="q-feedback show ${ans===1?'correct':'wrong'}">${ans===1?'✓ Benar! ':'✗ Salah. '}${q.fb}</div>`;
+      else html+=`<div class="q-feedback" id="fbi_${qid}"></div>`;
+      if(q.hint) html+=`<div style="font-size:12px;color:var(--ink3);margin-top:5px">💡 Petunjuk: ${q.hint}</div>`;
+    } else {
+      const sv=st.es[qid]||'';
+      html+=`<textarea class="essay-box" id="es_${qid}" placeholder="${q.hint||'Tulis jawabanmu di sini...'}" oninput="saveEs('${qid}','${sk}',${tokoh})">${sv}</textarea>`;
+      html+=`<div style="font-size:12px;color:var(--ink3);margin-top:5px">📝 Essay dinilai oleh guru secara terpisah.</div>`;
+    }
+    html+=`</div>`;
+    if(qi<questions.length-1) html+=`<div class="ornament-divider">— ✦ —</div>`;
+  });
+  html+=`<div style="display:flex;gap:8px;margin-top:22px;flex-wrap:wrap;">
+    <button class="btn-submit" onclick="showScore('${prefix}','${sk}',${tokoh})">Lihat Nilai ▶</button>
+    <button class="btn-reset" onclick="resetQ('${cid}',${tokoh},'${sk}')">Ulangi ↺</button>
+  </div>`;
+  html+=`<div class="score-panel" id="score_${prefix}"></div>`;
+  c.innerHTML=html;
+}
+
+function ansQ(qid,chosen,correct,sk,tokoh,cid){
+  STATE[sk][tokoh].ans[qid]=chosen;
+  const fb=document.getElementById('fb_'+qid);
+  const block=fb?fb.closest('.q-block'):null;
+  if(block) block.querySelectorAll('.opt').forEach((b,i)=>{
+    b.disabled=true;
+    if(i===correct){b.classList.add('correct');b.querySelector('.opt-letter').style.cssText='background:var(--teal);color:#fff';}
+    else if(i===chosen){b.classList.add('wrong');b.querySelector('.opt-letter').style.cssText='background:#EF4444;color:#fff';}
+  });
+  const prefix=sk+tokoh;const idx=parseInt(qid.replace(prefix+'_',''));
+  const qs=sk==='i'?ISTIMA_Q[tokoh]:LATIHAN_Q[tokoh];const qq=qs[idx];
+  if(fb&&qq){fb.className='q-feedback show '+(chosen===correct?'correct':'wrong');fb.textContent=(chosen===correct?'✓ Benar! ':'✗ Salah. ')+qq.fb;}
+}
+
+function chkFill(qid,correct,sk,tokoh,cid){
+  const inp=document.getElementById('fi_'+qid);if(!inp)return;
+  const val=inp.value.trim();STATE[sk][tokoh].fill[qid]=val;
+  const isC=val===correct||val.replace(/\s/g,'')===correct.replace(/\s/g,'');
+  STATE[sk][tokoh].ans[qid]=isC?1:0;
+  inp.className='fill-input '+(isC?'correct':'wrong');inp.disabled=true;
+  const btn=inp.closest('.q-block').querySelector('.btn-submit');if(btn)btn.remove();
+  const fb=document.getElementById('fbi_'+qid)||document.getElementById('fb_'+qid);
+  const prefix=sk+tokoh;const idx=parseInt(qid.replace(prefix+'_',''));
+  const qs=sk==='i'?ISTIMA_Q[tokoh]:LATIHAN_Q[tokoh];const qq=qs[idx];
+  if(fb&&qq){fb.className='q-feedback show '+(isC?'correct':'wrong');fb.textContent=(isC?'✓ Benar! ':'✗ Salah. ')+qq.fb;}
+}
+
+function saveEs(qid,sk,tokoh){const ta=document.getElementById('es_'+qid);if(ta)STATE[sk][tokoh].es[qid]=ta.value;}
+
+function showScore(prefix,sk,tokoh){
+  const st=STATE[sk][tokoh];
+  const qs=sk==='i'?ISTIMA_Q[tokoh]:LATIHAN_Q[tokoh];
+  let c=0,t=0;
+  qs.forEach((q,qi)=>{const qid=prefix+'_'+qi;if(q.type==='pg'){t++;if(st.ans[qid]===q.ans)c++;}else if(q.type==='fill'){t++;if(st.ans[qid]===1)c++;}});
+  const pct=t>0?Math.round((c/t)*100):0;
+  const msg=pct>=90?'🌟 Luar biasa! Kamu menguasai materi ini.':pct>=75?'👍 Bagus! Pelajari soal yang salah.':pct>=60?'✨ Lumayan! Ulangi materinya dan coba lagi.':'📖 Semangat! Pelajari kembali dan coba lagi!';
+  const el=document.getElementById('score_'+prefix);
+  if(el){
+    el.className='score-panel show';
+    el.innerHTML=`<div class="score-circle"><div class="score-num">${c}</div><div class="score-denom">dari ${t} soal</div></div>
+    <div class="score-label">Nilai: ${pct}</div>
+    <div class="score-msg">${msg}${qs.some(q=>q.type==='essay')?'<br><br><em style="font-size:12px">📝 Soal essay dinilai terpisah oleh guru.</em>':''}</div>`;
+    el.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+}
+
+function resetQ(cid,tokoh,sk){
+  STATE[sk][tokoh]={ans:{},fill:{},es:{}};
+  if(sk==='i')renderQuiz(tokoh,'i','istima'+tokoh+'-quiz',ISTIMA_Q[tokoh]);
+  else renderQuiz(tokoh,'l','quiz'+tokoh+'-container',LATIHAN_Q[tokoh]);
+}
+
+// ================================================================
+// KAIDAH QUIZ
+// ================================================================
+function renderKaidahQuiz(){
+  const c=document.getElementById('kaidah-quiz-container');if(!c||c.dataset.done)return;
+  let html='';
+  KAIDAH_Q.forEach((q,qi)=>{
+    const qid='kq_'+qi;const ans=STATE.k.ans[qid];
+    const letters=['A','B','C','D'];
+    html+=`<div class="q-block">`;
+    html+=`<div class="q-num">Soal ${qi+1}</div>`;
+    html+=`<div class="q-text">${q.q}</div>`;
+    if(q.arabic)html+=`<div class="q-arabic">${q.arabic}</div>`;
+    html+=`<div class="opts">`;
+    q.opts.forEach((o,oi)=>{
+      let cls='';
+      if(ans!==undefined){if(oi===q.ans)cls='correct';else if(oi===ans)cls='wrong';}
+      html+=`<button class="opt ${cls}" onclick="ansKq('${qid}',${oi},${q.ans})" ${ans!==undefined?'disabled':''}><span class="opt-letter">${letters[oi]}</span>${o}</button>`;
+    });
+    html+=`</div>`;
+    if(ans!==undefined)html+=`<div class="q-feedback show ${ans===q.ans?'correct':'wrong'}">${ans===q.ans?'✓ Benar! ':'✗ Salah. '}${q.fb}</div>`;
+    else html+=`<div class="q-feedback" id="kqfb_${qid}"></div>`;
+    html+=`</div>`;
+    if(qi<KAIDAH_Q.length-1)html+=`<div class="ornament-divider">— ✦ —</div>`;
+  });
+  c.innerHTML=html;c.dataset.done='1';
+}
+
+function ansKq(qid,chosen,correct){
+  STATE.k.ans[qid]=chosen;
+  const fb=document.getElementById('kqfb_'+qid);
+  const block=fb?fb.closest('.q-block'):null;
+  if(block)block.querySelectorAll('.opt').forEach((b,i)=>{
+    b.disabled=true;
+    if(i===correct){b.classList.add('correct');b.querySelector('.opt-letter').style.cssText='background:var(--teal);color:#fff';}
+    else if(i===chosen){b.classList.add('wrong');b.querySelector('.opt-letter').style.cssText='background:#EF4444;color:#fff';}
+  });
+  const qq=KAIDAH_Q[parseInt(qid.replace('kq_',''))];
+  if(fb&&qq){fb.className='q-feedback show '+(chosen===correct?'correct':'wrong');fb.textContent=(chosen===correct?'✓ Benar! ':'✗ Salah. ')+qq.fb;}
+}
+
+// ================================================================
+// AUDIO
+// ================================================================
+function togglePlay(idx){
+  const a=document.getElementById('audio'+idx);
+  const btn=document.getElementById('playbtn'+idx);
+  if(a.paused){a.play().catch(()=>alert('Gagal memutar audio. Pastikan file imam_bukhori.mp3 / ibnu_sina.mp3 ada di folder yang sama dengan file HTML ini.'));btn.textContent='⏸';}
+  else{a.pause();btn.textContent='▶';}
+}
+function seekAudio(idx,e){
+  const a=document.getElementById('audio'+idx);
+  const bar=document.getElementById('pbar'+idx);
+  if(!a.duration)return;
+  const r=bar.getBoundingClientRect();
+  a.currentTime=((e.clientX-r.left)/r.width)*a.duration;
+}
+function fmtT(s){const m=Math.floor(s/60);return m+':'+(Math.floor(s%60)<10?'0':'')+Math.floor(s%60);}
+[0,1].forEach(idx=>{
+  const a=document.getElementById('audio'+idx);
+  a.addEventListener('timeupdate',()=>{if(!a.duration)return;document.getElementById('prog'+idx).style.width=(a.currentTime/a.duration*100)+'%';document.getElementById('time'+idx).textContent=fmtT(a.currentTime);});
+  a.addEventListener('loadedmetadata',()=>{document.getElementById('dur'+idx).textContent=fmtT(a.duration);});
+  a.addEventListener('ended',()=>{document.getElementById('playbtn'+idx).textContent='▶';document.getElementById('prog'+idx).style.width='0%';});
+});
+
+// INIT
+renderQuiz(0,'l','quiz0-container',LATIHAN_Q[0]);
+renderQuiz(0,'i','istima0-quiz',ISTIMA_Q[0]);
+renderQuiz(1,'l','quiz1-container',LATIHAN_Q[1]);
+renderQuiz(1,'i','istima1-quiz',ISTIMA_Q[1]);
+</script>
+</body>
+</html>
